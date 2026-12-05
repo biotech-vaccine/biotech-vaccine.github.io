@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Báo cáo chuyên sâu về công nghệ vaccine tái tổ hợp: nguyên lý, hệ thống biểu hiện, quy trình sản xuất, nền tảng vaccine, cơ chế miễn dịch và ứng dụng.">
     <title>Báo Cáo Học Thuật Chuyên Sâu: Công Nghệ Vaccine Tái Tổ Hợp</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -65,6 +66,41 @@
         .animate-shake {
             animation: shake 0.4s ease-in-out;
         }
+        @keyframes searchPulse {
+            0% { box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.7); background-color: rgba(204, 251, 241, 0.65); }
+            70% { box-shadow: 0 0 0 14px rgba(20, 184, 166, 0); background-color: rgba(204, 251, 241, 0.25); }
+            100% { box-shadow: 0 0 0 0 rgba(20, 184, 166, 0); }
+        }
+        .search-target-highlight {
+            animation: searchPulse 2s ease-out;
+            border-radius: 0.75rem;
+            outline: 2px solid #14b8a6;
+            outline-offset: 4px;
+        }
+
+        /* Học tập tương tác: chuyển cảnh nhẹ, không mô phỏng sai chuyển động sinh học */
+        .learning-stage { transition: opacity .18s ease, transform .18s ease; }
+        .learning-stage.is-changing { opacity: .45; transform: translateY(3px); }
+        .learning-step[aria-current="step"] { border-color: #0d9488; background: #f0fdfa; color: #115e59; box-shadow: 0 4px 12px rgba(13,148,136,.10); }
+        .reading-mode main p, .reading-mode main li, .reading-mode main td { font-size: 1.04rem !important; line-height: 1.9 !important; }
+        .reading-mode main h2 { line-height: 1.25; }
+        .reading-mode main .max-w-7xl { max-width: 76rem; }
+        .dark-reading { background: #0f172a !important; color: #e2e8f0 !important; }
+        .dark-reading main section { background-color: #111827 !important; color: #e2e8f0 !important; }
+        .dark-reading main section h2, .dark-reading main section h3, .dark-reading main section strong { color: #f8fafc !important; }
+        .dark-reading main section p, .dark-reading main section li, .dark-reading main section td { color: #cbd5e1 !important; }
+        .dark-reading main section .bg-white, .dark-reading main section .bg-slate-50, .dark-reading main section .bg-slate-100 { background-color: #1e293b !important; }
+        .dark-reading main section .border-slate-200, .dark-reading main section .border-slate-100 { border-color: #334155 !important; }
+        @media print {
+            header, #scroll-progress, #reader-tools-panel, #reader-tools-toggle, #smart-search-modal, button { display: none !important; }
+            body { background: white !important; color: black !important; }
+            section { break-inside: avoid; padding-top: 1.5rem !important; padding-bottom: 1.5rem !important; }
+            .shadow, .shadow-sm, .shadow-xl, .shadow-2xl { box-shadow: none !important; }
+            a { color: inherit !important; text-decoration: none !important; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-tealmed-500 selection:text-white relative">
@@ -72,10 +108,29 @@
     <!-- Scroll Progress Indicator Bar -->
     <div id="scroll-progress" class="fixed top-0 left-0 h-1.5 bg-gradient-to-r from-tealmed-400 via-sky-400 to-emerald-400 z-50 transition-all duration-150 w-0"></div>
 
+
+    <!-- Reading tools: compact and keyboard/screen-reader friendly -->
+    <div class="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2 print:hidden">
+        <div id="reader-tools-panel" class="hidden bg-white rounded-2xl shadow-2xl border border-slate-200 p-3 w-56 space-y-3" aria-label="Tùy chỉnh hiển thị">
+            <p class="text-xs font-black text-slate-800">Tùy chỉnh hiển thị</p>
+            <div class="flex items-center justify-between gap-2">
+                <span class="text-xs text-slate-600">Cỡ chữ</span>
+                <div class="flex gap-1">
+                    <button type="button" onclick="changeReadingFont(-1)" class="px-2 py-1 rounded border text-xs" aria-label="Giảm cỡ chữ">A−</button>
+                    <button type="button" onclick="changeReadingFont(1)" class="px-2 py-1 rounded border text-xs" aria-label="Tăng cỡ chữ">A+</button>
+                </div>
+            </div>
+            <button type="button" onclick="toggleReadingMode()" class="w-full text-left text-xs px-3 py-2 rounded-lg bg-slate-100 hover:bg-teal-50">Bật/tắt chế độ đọc dễ nhìn</button>
+            <button type="button" onclick="toggleDarkReading()" class="w-full text-left text-xs px-3 py-2 rounded-lg bg-slate-100 hover:bg-teal-50">Bật/tắt nền tối khi đọc</button>
+            <button type="button" onclick="window.print()" class="w-full text-left text-xs px-3 py-2 rounded-lg bg-slate-100 hover:bg-teal-50"><i class="fa-solid fa-print mr-2"></i>In / Lưu PDF</button>
+        </div>
+        <button type="button" onclick="toggleReaderTools()" class="w-11 h-11 rounded-full bg-medical-800 hover:bg-medical-900 text-white shadow-xl" aria-label="Mở công cụ đọc" aria-expanded="false" id="reader-tools-toggle"><i class="fa-solid fa-text-height"></i></button>
+    </div>
+
     <!-- Sticky Navigation Header -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <a href="#" class="flex items-center space-x-3 group">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2">
+            <a href="#" class="flex items-center space-x-3 group shrink-0">
                 <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-medical-800 via-medical-600 to-tealmed-500 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition">
                     <i class="fa-solid fa-dna text-2xl animate-pulse"></i>
                 </div>
@@ -86,38 +141,57 @@
             </a>
             
             <!-- Desktop Nav Links -->
-            <nav class="hidden xl:flex items-center space-x-3 text-[10px] font-bold uppercase tracking-wider text-slate-600">
+            <nav class="hidden xl:flex items-center space-x-2.5 text-[10px] font-bold uppercase tracking-wider text-slate-600">
                 <a href="#mo-dau" class="hover:text-tealmed-600 transition py-1">Lời Mở Đầu</a>
                 <a href="#tong-quan" class="hover:text-tealmed-600 transition py-1">Nguyên Lý</a>
                 <a href="#uu-diem-chinh" class="hover:text-tealmed-600 transition py-1 text-tealmed-700">Ưu Điểm</a>
                 <a href="#lich-su" class="hover:text-tealmed-600 transition py-1">Lịch Sử</a>
-                <a href="#quy-trinh" class="hover:text-tealmed-600 transition py-1">Quy Trình 6 Bước</a>
+                <a href="#quy-trinh" class="hover:text-tealmed-600 transition py-1">Quy Trình</a>
+                <a href="#hoc-tuong-tac" class="hover:text-tealmed-600 transition py-1">Mô Phỏng</a>
+                <a href="#tu-dien" class="hover:text-tealmed-600 transition py-1">Từ Điển</a>
                 <a href="#phan-loai" class="hover:text-tealmed-600 transition py-1">Phân Loại</a>
                 <a href="#so-sanh" class="hover:text-tealmed-600 transition py-1">So Sánh</a>
-                <a href="#co-che" class="hover:text-tealmed-600 transition py-1">Cơ Chế Miễn Dịch</a>
+                <a href="#co-che" class="hover:text-tealmed-600 transition py-1">Miễn Dịch</a>
                 <a href="#ung-dung" class="hover:text-tealmed-600 transition py-1">Ứng Dụng</a>
-                <a href="#thach-thuc" class="hover:text-tealmed-600 transition py-1">Thách Thức & AI</a>
-                <a href="#trac-nghiem" class="hover:text-tealmed-600 transition py-1 text-tealmed-600 font-black">Trắc Nghiệm (15 Câu)</a>
+                <a href="#thach-thuc" class="hover:text-tealmed-600 transition py-1">Thách Thức</a>
+                <a href="#trac-nghiem" class="hover:text-tealmed-600 transition py-1 text-tealmed-600 font-black">Trắc Nghiệm</a>
             </nav>
 
-            <div class="hidden sm:flex items-center space-x-3">
-                <a href="#trac-nghiem" class="px-4 py-2.5 text-xs font-bold tracking-wider text-white uppercase bg-tealmed-600 hover:bg-tealmed-700 rounded-lg shadow-md hover:shadow-tealmed-500/20 transition flex items-center gap-2">
-                    <i class="fa-solid fa-graduation-cap"></i> Trắc nghiệm 15 câu
-                </a>
-            </div>
+            <!-- Smart Search Trigger & CTA -->
+            <div class="flex items-center space-x-2 shrink-0">
+                <!-- Smart Search Button (Desktop) -->
+                <button type="button" onclick="openSmartSearch()" class="hidden md:flex items-center justify-between gap-3 px-3.5 py-2 bg-slate-100 hover:bg-teal-50/80 text-slate-500 hover:text-tealmed-700 rounded-xl border border-slate-200 hover:border-tealmed-400 transition-all duration-200 shadow-inner group cursor-pointer" title="Tìm kiếm nhanh (Ctrl + K)">
+                    <span class="flex items-center gap-2 text-xs font-medium">
+                        <i class="fa-solid fa-magnifying-glass text-tealmed-600 group-hover:scale-110 transition-transform"></i>
+                        <span>Tra cứu nhanh...</span>
+                    </span>
+                    <kbd class="text-[10px] font-mono font-bold bg-white text-slate-400 group-hover:text-tealmed-600 px-1.5 py-0.5 rounded border border-slate-200 shadow-2xs">Ctrl K</kbd>
+                </button>
 
-            <button onclick="toggleMobileMenu()" class="xl:hidden p-2 text-slate-600 hover:text-medical-900 focus:outline-none">
-                <i id="menu-icon" class="fa-solid fa-bars text-2xl"></i>
-            </button>
+                <!-- Smart Search Icon Button (Mobile) -->
+                <button type="button" onclick="openSmartSearch()" class="md:hidden p-2.5 rounded-xl bg-slate-100 text-tealmed-700 hover:bg-teal-50 border border-slate-200 transition" aria-label="Tìm kiếm">
+                    <i class="fa-solid fa-magnifying-glass text-base"></i>
+                </button>
+
+                <a href="#trac-nghiem" class="hidden sm:flex px-4 py-2.5 text-xs font-bold tracking-wider text-white uppercase bg-tealmed-600 hover:bg-tealmed-700 rounded-lg shadow-md hover:shadow-tealmed-500/20 transition items-center gap-2">
+                    <i class="fa-solid fa-graduation-cap"></i> <span>Trắc nghiệm 15 câu</span>
+                </a>
+
+                <button type="button" onclick="toggleMobileMenu()" class="xl:hidden p-2 text-slate-600 hover:text-medical-900 focus:outline-none">
+                    <i id="menu-icon" class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
         </div>
 
         <!-- Mobile Nav Menu -->
         <div id="mobile-menu" class="hidden xl:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-2 text-xs font-semibold">
-            <a href="#mo-dau" onclick="toggleMobileMenu()" class="block text-slate-700 hover:text-tealmed-600 py-1">1. Lời Mở Đầu & Trích Dẫn</a>
+            <a href="#mo-dau" onclick="toggleMobileMenu()" class="block text-slate-700 hover:text-tealmed-600 py-1">1. Bối Cảnh & Lời Mở Đầu</a>
             <a href="#tong-quan" onclick="toggleMobileMenu()" class="block text-slate-700 hover:text-tealmed-600 py-1">2. Nguyên Lý & Hệ Thống Biểu Hiện</a>
             <a href="#uu-diem-chinh" onclick="toggleMobileMenu()" class="block text-tealmed-700 hover:text-tealmed-600 py-1">3. Ưu Điểm Chính Cốt Lõi</a>
             <a href="#lich-su" onclick="toggleMobileMenu()" class="block text-slate-700 hover:text-tealmed-600 py-1">4. Lịch Sử Phát Triển (1970 - 2026)</a>
             <a href="#quy-trinh" onclick="toggleMobileMenu()" class="block text-slate-700 hover:text-tealmed-600 py-1">5. Quy Trình Sản Xuất 6 Bước Y Khoa</a>
+            <a href="#hoc-tuong-tac" onclick="toggleMobileMenu()" class="block text-slate-700 hover:text-tealmed-600 py-1">6. Mô Phỏng Tương Tác</a>
+            <a href="#tu-dien" onclick="toggleMobileMenu()" class="block text-slate-700 hover:text-tealmed-600 py-1">Từ Điển Thuật Ngữ</a>
             <a href="#phan-loai" onclick="toggleMobileMenu()" class="block text-slate-700 hover:text-tealmed-600 py-1">6. Phân Loại Nền Tảng Vaccine</a>
             <a href="#so-sanh" onclick="toggleMobileMenu()" class="block text-slate-700 hover:text-tealmed-600 py-1">7. Bảng So Sánh 6 Tiêu Chí</a>
             <a href="#co-che" onclick="toggleMobileMenu()" class="block text-slate-700 hover:text-tealmed-600 py-1">8. Cơ Chế Miễn Dịch Phân Tử</a>
@@ -127,6 +201,62 @@
         </div>
     </header>
 
+    <!-- SMART SEARCH MODAL (Command Palette Style) -->
+    <div id="smart-search-modal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true">
+        <!-- Backdrop -->
+        <div onclick="closeSmartSearch()" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm transition-opacity"></div>
+
+        <!-- Modal Dialog -->
+        <div class="fixed inset-x-0 top-12 sm:top-20 mx-auto max-w-2xl px-4 z-10">
+            <div class="bg-white rounded-2xl shadow-2xl border border-slate-200/90 overflow-hidden transform transition-all">
+                <!-- Search Input Header -->
+                <div class="relative flex items-center px-4 sm:px-5 border-b border-slate-200 bg-gradient-to-r from-slate-50 to-teal-50/30">
+                    <i class="fa-solid fa-magnifying-glass text-tealmed-600 text-lg"></i>
+                    <input 
+                        type="text" 
+                        id="smart-search-input" 
+                        oninput="handleSmartSearch(this.value)"
+                        placeholder="Nhập từ khóa y sinh (VD: Novavax, VLP, Matrix-M, nấm men, MHC...)" 
+                        class="w-full py-4 px-3.5 text-sm sm:text-base text-slate-800 placeholder-slate-400 bg-transparent focus:outline-none font-medium"
+                        autocomplete="off"
+                    >
+                    <button type="button" id="clear-search-btn" onclick="clearSmartSearch()" class="hidden p-1.5 text-slate-400 hover:text-slate-600 mr-1 transition">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                    </button>
+                    <button type="button" onclick="closeSmartSearch()" class="text-[11px] font-bold text-slate-400 hover:text-slate-700 bg-slate-200/70 hover:bg-slate-200 px-2 py-1 rounded-md transition">
+                        ESC
+                    </button>
+                </div>
+
+                <!-- Quick Filter Chips -->
+                <div class="px-4 sm:px-5 py-2.5 bg-slate-50/80 border-b border-slate-100 flex items-center gap-2 overflow-x-auto no-scrollbar">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 shrink-0"><i class="fa-solid fa-bolt text-amber-500 mr-1"></i>Gợi ý:</span>
+                    <button type="button" onclick="setSearchKeyword('Novavax')" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-600 hover:border-tealmed-500 hover:text-tealmed-700 transition shrink-0">Novavax</button>
+                    <button type="button" onclick="setSearchKeyword('VLP')" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-600 hover:border-tealmed-500 hover:text-tealmed-700 transition shrink-0">Hạt virus giả VLP</button>
+                    <button type="button" onclick="setSearchKeyword('Matrix-M')" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-600 hover:border-tealmed-500 hover:text-tealmed-700 transition shrink-0">Tá dược Matrix-M</button>
+                    <button type="button" onclick="setSearchKeyword('E. coli')" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-600 hover:border-tealmed-500 hover:text-tealmed-700 transition shrink-0">Vi khuẩn E. coli</button>
+                    <button type="button" onclick="setSearchKeyword('MHC')" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-600 hover:border-tealmed-500 hover:text-tealmed-700 transition shrink-0">Cơ chế MHC</button>
+                    <button type="button" onclick="setSearchKeyword('Bước')" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-600 hover:border-tealmed-500 hover:text-tealmed-700 transition shrink-0">Quy trình 6 bước</button>
+                </div>
+
+                <!-- Search Results List -->
+                <div id="smart-search-results" class="max-h-[60vh] overflow-y-auto divide-y divide-slate-100 p-2">
+                    <!-- Dynamic results injected here -->
+                </div>
+
+                <!-- Footer Hints -->
+                <div class="px-4 py-2.5 bg-slate-900 text-slate-400 text-[11px] flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <span><kbd class="bg-slate-800 text-slate-200 px-1.5 py-0.5 rounded font-mono text-[10px]">↑↓</kbd> Di chuyển</span>
+                        <span><kbd class="bg-slate-800 text-slate-200 px-1.5 py-0.5 rounded font-mono text-[10px]">Enter</kbd> Đi tới mục</span>
+                    </div>
+                    <span id="search-stats" class="text-tealmed-400 font-semibold">Sẵn sàng tra cứu toàn văn</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main id="main-content">
     <!-- Hero Banner Section -->
     <section class="hero-gradient text-white py-20 lg:py-28 relative overflow-hidden">
         <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:20px_20px]"></div>
@@ -142,14 +272,17 @@
                         <span class="text-transparent bg-clip-text bg-gradient-to-r from-tealmed-400 via-sky-300 to-cyan-200">VACCINE TÁI TỔ HỢP</span>
                     </h1>
                     <p class="text-sm sm:text-base text-slate-200 leading-relaxed font-normal max-w-2xl">
-                        Nghiên cứu toàn diện và chuẩn mực y khoa về kỹ thuật di truyền DNA tái tổ hợp, hệ thống tế bào biểu hiện sinh học, quy trình tinh chế downstream và các đáp ứng miễn dịch phân tử trong y học phòng ngừa hiện đại.
+                        Tìm hiểu nền tảng vaccine protein tái tổ hợp, VLP, vector virus và acid nucleic; hệ thống tế bào biểu hiện, quy trình sản xuất, tinh chế và cơ chế miễn dịch.
                     </p>
                     
-                    <div class="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-                        <a href="#mo-dau" class="w-full sm:w-auto px-8 py-4 bg-tealmed-500 hover:bg-tealmed-600 text-white font-bold rounded-xl shadow-lg transition text-center text-xs uppercase tracking-wider flex items-center justify-center gap-2">
-                            <span>Khám phá báo cáo y khoa</span> <i class="fa-solid fa-arrow-down text-xs"></i>
+                    <div class="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
+                        <a href="#mo-dau" class="w-full sm:w-auto px-6 py-4 bg-tealmed-500 hover:bg-tealmed-600 text-white font-bold rounded-xl shadow-lg transition text-center text-xs uppercase tracking-wider flex items-center justify-center gap-2">
+                            <span>Khám phá báo cáo</span> <i class="fa-solid fa-arrow-down text-xs"></i>
                         </a>
-                        <a href="#trac-nghiem" class="w-full sm:w-auto px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl backdrop-blur-sm border border-white/20 transition text-center text-xs uppercase tracking-wider flex items-center justify-center gap-2">
+                        <button type="button" onclick="openSmartSearch()" class="w-full sm:w-auto px-6 py-4 bg-white text-medical-900 hover:bg-teal-50 font-bold rounded-xl shadow-lg transition text-center text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-magnifying-glass text-tealmed-600"></i> <span>Tìm kiếm thông minh</span>
+                        </button>
+                        <a href="#trac-nghiem" class="w-full sm:w-auto px-6 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl backdrop-blur-sm border border-white/20 transition text-center text-xs uppercase tracking-wider flex items-center justify-center gap-2">
                             <i class="fa-solid fa-vial"></i> <span>Trắc nghiệm 15 câu</span>
                         </a>
                     </div>
@@ -163,17 +296,17 @@
                             
                             <div class="p-6 space-y-4">
                                 <div class="flex items-center justify-between pb-3 border-b border-slate-700">
-                                    <span class="text-xs font-extrabold text-tealmed-400 uppercase tracking-widest"><i class="fa-solid fa-microscope mr-1"></i> Chuẩn Mực Y Sinh Quốc Tế</span>
+                                    <span class="text-xs font-extrabold text-tealmed-400 uppercase tracking-widest"><i class="fa-solid fa-microscope mr-1"></i> Công Nghệ Sinh Học Vaccine</span>
                                     <span class="text-[10px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded font-mono">GMP Standard</span>
                                 </div>
                                 <div class="grid grid-cols-2 gap-3">
                                     <div class="glass-card p-3 rounded-xl">
-                                        <div class="text-2xl font-black text-tealmed-400">0%</div>
-                                        <div class="text-[11px] text-slate-300 mt-0.5">Rủi ro sống lại độc lực mầm bệnh</div>
+                                        <div class="text-sm sm:text-base font-black text-tealmed-400">Không có tác nhân sống có khả năng nhân lên</div>
+                                        <div class="text-[11px] text-slate-300 mt-0.5">Đối với vaccine protein/VLP tinh chế</div>
                                     </div>
                                     <div class="glass-card p-3 rounded-xl">
-                                        <div class="text-2xl font-black text-sky-300">&gt; 98%</div>
-                                        <div class="text-[11px] text-slate-300 mt-0.5">Độ tinh sạch kháng nguyên thu được</div>
+                                        <div class="text-sm sm:text-base font-black text-sky-300">Theo tiêu chuẩn riêng</div>
+                                        <div class="text-[11px] text-slate-300 mt-0.5">Giới hạn tạp chất tùy từng sản phẩm</div>
                                     </div>
                                 </div>
                             </div>
@@ -189,7 +322,7 @@
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-12">
                 <span class="text-xs font-black text-tealmed-600 uppercase tracking-widest block mb-1">Chương I</span>
-                <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Trích Dẫn & Lời Mở Đầu Báo Cáo</h2>
+                <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Bối Cảnh & Lời Mở Đầu Báo Cáo</h2>
                 <div class="w-16 h-1 bg-tealmed-500 mx-auto mt-3 rounded-full"></div>
             </div>
 
@@ -197,19 +330,19 @@
             <div class="bg-slate-50 rounded-2xl p-8 border-l-8 border-tealmed-600 shadow-sm mb-10 relative">
                 <i class="fa-solid fa-quote-left text-4xl text-tealmed-200 absolute top-4 left-4 -z-0 opacity-50"></i>
                 <blockquote class="relative z-10 italic text-slate-700 text-base sm:text-lg leading-relaxed">
-                    "Việc chuyển giao từ vắc-xin cổ điển nuôi cấy toàn thể mầm bệnh sang công nghệ DNA tái tổ hợp không chỉ đại diện cho một bước tiến kỹ thuật thuần túy, mà là một cuộc cách mạng tư duy y sinh học. Lần đầu tiên trong lịch sử nhân loại, chúng ta có khả năng thiết kế chính xác đến mức độ phân tử từng epitope kháng nguyên bảo vệ, loại bỏ hoàn toàn các thành phần gen độc hại và sản xuất nguồn vắc-xin tinh sạch với quy mô công nghiệp."
+                    "Công nghệ tái tổ hợp mở rộng khả năng thiết kế và sản xuất kháng nguyên bằng cách sử dụng thông tin di truyền đã xác định, thay vì phải nuôi cấy toàn bộ tác nhân gây bệnh. Đây là một bước tiến quan trọng của sinh học phân tử và y học dự phòng."
                 </blockquote>
                 <div class="mt-4 text-right font-bold text-xs text-medical-800">
-                    — GS. TS. Stanley Plotkin, Tác giả cuốn sách kinh điển "Plotkin's Vaccines"
+                    — Nhận định khái quát về vai trò của công nghệ DNA tái tổ hợp
                 </div>
             </div>
 
             <div class="prose prose-slate max-w-none text-slate-700 text-sm leading-relaxed space-y-4">
                 <p>
-                    Trong suốt hơn hai thế kỷ kể từ thời Edward Jenner (1796), y học phòng ngừa chủ yếu dựa vào việc vô hiệu hóa hoặc làm suy yếu trực tiếp các vi khuẩn, virus thu được từ tự nhiên. Dù mang lại những thành tựu lịch sử như xóa bỏ hoàn toàn bệnh Đậu mùa, vắc-xin truyền thống luôn phải đối mặt với hai rào cản kỹ thuật cố hữu: nguy cơ mầm bệnh tái khôi phục độc lực (reversion to virulence) và phản ứng phụ nghiêm trọng do các tạp chất vỏ vi sinh vật.
+                    Từ những thử nghiệm vaccine đầu tiên của Edward Jenner vào cuối thế kỷ XVIII, y học dự phòng đã phát triển nhiều nền tảng khác nhau: vaccine sống giảm độc lực, vaccine bất hoạt, vaccine giải độc tố, vaccine tiểu đơn vị và các nền tảng hiện đại hơn. Mỗi loại có nguyên lý, lợi ích và giới hạn riêng. Nguy cơ tái khôi phục độc lực chỉ liên quan đến một số vaccine sống giảm độc lực, không phải đặc điểm chung của mọi vaccine truyền thống; vaccine bất hoạt không nhân lên trong cơ thể nhưng vẫn cần quy trình bất hoạt và kiểm soát chất lượng nghiêm ngặt.
                 </p>
                 <p>
-                    Sự bùng nổ của Kỹ thuật DNA Tái tổ hợp (Recombinant DNA Technology) vào cuối thập niên 1970 đã mở ra kỷ nguyên Y học Sinh học Phân tử. Báo cáo chuyên đề này sẽ đi sâu phân tích toàn bộ nền tảng sinh học, quy trình sản xuất y khoa, các hệ thống tế bào biểu hiện, cơ chế kích hoạt miễn dịch tế bào & thể dịch, cũng như các thành tựu và triển vọng tương lai của công nghệ vắc-xin tái tổ hợp.
+                    Sự phát triển của kỹ thuật DNA tái tổ hợp trong thập niên 1970 đã mở ra khả năng đưa gen mã hóa kháng nguyên vào những hệ thống tế bào chủ thích hợp để sản xuất protein với quy mô kiểm soát được. Báo cáo này trình bày nền tảng sinh học phân tử, hệ thống biểu hiện, các bước sản xuất và tinh chế, cơ chế đáp ứng miễn dịch, ứng dụng thực tế, hạn chế kỹ thuật và những hướng nghiên cứu mới. Trong phạm vi báo cáo, thuật ngữ “vaccine tái tổ hợp” chủ yếu chỉ vaccine có kháng nguyên protein được tạo ra bằng công nghệ DNA tái tổ hợp, đặc biệt là vaccine protein tiểu đơn vị và VLP. Vector virus tái tổ hợp và vaccine DNA/mRNA có liên quan đến công nghệ di truyền nhưng là các nền tảng khác, được phân biệt rõ khi đề cập.
                 </p>
             </div>
 
@@ -217,11 +350,11 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
                 <div class="rounded-xl overflow-hidden border border-slate-200 shadow-sm">
                     <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=800&q=80" alt="Microbiology Research Lab" class="w-full h-48 object-cover">
-                    <p class="p-2 text-[11px] text-slate-500 bg-slate-50 text-center">Hình 1.1: Nghiên cứu sinh học phân tử trong phòng thí nghiệm đạt chuẩn ISO/GMP.</p>
+                    <p class="p-2 text-[11px] text-slate-500 bg-slate-50 text-center">Hình 1.1: Ảnh minh họa môi trường nghiên cứu sinh học phân tử; không đại diện cho một cơ sở ISO/GMP cụ thể.</p>
                 </div>
                 <div class="rounded-xl overflow-hidden border border-slate-200 shadow-sm">
                     <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80" alt="Virology Testing Laboratory" class="w-full h-48 object-cover">
-                    <p class="p-2 text-[11px] text-slate-500 bg-slate-50 text-center">Hình 1.2: Thao tác phân lập chuỗi gen kháng nguyên trên hệ thống tự động.</p>
+                    <p class="p-2 text-[11px] text-slate-500 bg-slate-50 text-center">Hình 1.2: Ảnh minh họa thao tác trong phòng thí nghiệm; không phải hình ảnh xác nhận một quy trình sản xuất vaccine cụ thể.</p>
                 </div>
             </div>
         </div>
@@ -240,10 +373,10 @@
                 <div class="lg:col-span-7 space-y-4 text-sm text-slate-700 leading-relaxed">
                     <h3 class="text-xl font-bold text-slate-900">1. Định Nghĩa & Nguyên Lý Cốt Lõi</h3>
                     <p>
-                        <strong>Vaccine Tái Tổ Hợp (Recombinant Vaccine)</strong> là một phương pháp sản xuất vaccine hiện đại, sử dụng công nghệ DNA tái tổ hợp để sản xuất protein kháng nguyên trong tế bào sống (như vi khuẩn, nấm men hoặc tế bào côn trùng), sau đó tinh chế để tạo thành vaccine. Thay vì nuôi cấy toàn bộ mầm bệnh nguy hiểm, các nhà khoa học chỉ giải mã và tách trích riêng đoạn gen mã hóa cho protein kháng nguyên đặc hiệu (thường là glycoprotein bề mặt mầm bệnh).
+                        <strong>Vaccine Tái Tổ Hợp (Recombinant Vaccine)</strong> là một phương pháp sản xuất vaccine hiện đại, sử dụng công nghệ DNA tái tổ hợp để sản xuất protein kháng nguyên trong tế bào sống (như vi khuẩn, nấm men hoặc tế bào côn trùng), sau đó tinh chế để tạo thành vaccine. Thay vì nuôi cấy toàn bộ mầm bệnh nguy hiểm, các nhà khoa học chỉ giải mã và xác định trình tự và thu nhận hoặc thiết kế đoạn gen mã hóa cho protein kháng nguyên đặc hiệu (có thể là protein bề mặt hoặc protein cấu trúc của mầm bệnh).
                     </p>
                     <p>
-                        <strong>Nguyên lý cơ bản:</strong> Chèn gen mã hóa kháng nguyên mục tiêu (ví dụ protein gai bề mặt virus) vào DNA của một tế bào chủ an toàn (tức là vector biểu hiện), hướng dẫn tế bào chủ trở thành "nhà máy" sản xuất protein kháng nguyên này với số lượng lớn, cuối cùng tinh chế protein và kết hợp với tá dược để tạo thành vaccine.
+                        <strong>Nguyên lý cơ bản:</strong> Đưa gen mã hóa kháng nguyên mục tiêu (ví dụ protein gai của virus) vào một véc-tơ biểu hiện thích hợp, chẳng hạn plasmid. Sau đó, đưa véc-tơ vào tế bào chủ phù hợp để tế bào biểu hiện protein kháng nguyên. Protein được thu hồi, tinh chế, kiểm tra chất lượng rồi phối chế với các thành phần cần thiết để tạo thành vaccine. Véc-tơ biểu hiện là phương tiện mang gen, không đồng nghĩa với DNA của tế bào chủ.
                     </p>
 
                     <div class="bg-tealmed-50/50 p-4 rounded-xl border border-tealmed-200 space-y-2">
@@ -251,16 +384,16 @@
                             <i class="fa-solid fa-star text-tealmed-500"></i> Ưu điểm cốt lõi nhất:
                         </span>
                         <p class="text-xs text-slate-700 leading-relaxed">
-                            Ưu điểm cốt lõi của nó là <strong>không cần nuôi cấy toàn bộ mầm bệnh</strong>, do đó loại bỏ nguy cơ nhiễm bệnh do vaccine và có thể nhanh chóng, quy mô lớn sản xuất kháng nguyên có độ tinh khiết cao.
+                            Đối với vaccine protein tái tổ hợp, nhà sản xuất thường <strong>không cần nuôi cấy toàn bộ tác nhân gây bệnh ban đầu</strong> mà chỉ cần sản xuất kháng nguyên mục tiêu trong hệ tế bào phù hợp. Cách tiếp cận này giảm một số nguy cơ và khó khăn khi xử lý mầm bệnh, nhưng không loại bỏ mọi rủi ro về an toàn. Khả năng mở rộng quy mô, thời gian sản xuất và độ tinh khiết phụ thuộc vào protein, hệ biểu hiện và quy trình tinh chế cụ thể.
                         </p>
                     </div>
                     
                     <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-2 mt-4">
                         <h4 class="font-bold text-slate-900 text-xs uppercase text-tealmed-600">Thành phần cấu trúc một Vector Biểu Hiện (Expression Vector):</h4>
                         <ul class="text-xs space-y-1 text-slate-600 list-disc list-inside">
-                            <li><strong>Promoter mạnh:</strong> Vùng khởi động phiên mã (ví dụ: T7 promoter, AOX1 promoter).</li>
+                            <li><strong>Promoter:</strong> Vùng khởi động phiên mã, phải tương thích với hệ biểu hiện (ví dụ T7 trong một số hệ vi khuẩn; AOX1 trong một số hệ nấm men).</li>
                             <li><strong>Gene of Interest (GOI):</strong> Đoạn gen mã hóa kháng nguyên bảo vệ đích.</li>
-                            <li><strong>Gen đánh dấu lựa chọn (Selectable Marker):</strong> Kháng kháng sinh hoặc đột phá dinh dưỡng.</li>
+                            <li><strong>Gen đánh dấu lựa chọn (Selectable Marker):</strong> Có thể giúp chọn tế bào mang véc-tơ, chẳng hạn dấu chuẩn kháng kháng sinh hoặc dấu chuẩn bổ trợ dinh dưỡng; không phải mọi véc-tơ hay quy trình đều dùng cùng một loại dấu chuẩn.</li>
                             <li><strong>Vùng kết thúc phiên mã (Terminator):</strong> Đảm bảo mạch mRNA được tổng hợp chuẩn xác.</li>
                         </ul>
                     </div>
@@ -276,7 +409,7 @@
                 </div>
             </div>
 
-            <!-- Detailed Comparison of Host Systems (Duy nhất tại đây, không bị lặp ở các chương sau) -->
+            <!-- Detailed Comparison of Host Systems -->
             <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm mt-8">
                 <h3 class="text-lg font-bold text-slate-900 mb-6 flex items-center gap-2">
                     <i class="fa-solid fa-microscope text-tealmed-600"></i>
@@ -286,25 +419,25 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-xs">
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
                         <span class="font-extrabold text-medical-800 text-sm block">1. Vi Khuẩn (như E. coli)</span>
-                        <p class="text-slate-600">Tốc độ nhân bản cực nhanh, chi phí lên men rất rẻ. Ít được sử dụng trực tiếp để sản xuất vaccine thành phẩm do thiếu quá trình glycosyl hóa, nhưng thường được sử dụng để sản xuất các protein không cần biến đổi phức tạp hoặc làm vector vận chuyển.</p>
-                        <div class="text-rose-700 font-semibold">Nhược điểm: Thiếu quá trình Glycosyl hóa (PTM), dễ tạo thể ẩn.</div>
+                        <p class="text-slate-600">Tốc độ sinh trưởng nhanh, dễ nuôi cấy và có thể mở rộng quy mô với chi phí tương đối thấp. E. coli phù hợp để sản xuất nhiều protein không cần glycosyl hóa, chẳng hạn một số kháng nguyên hoặc protein tái tổ hợp. Tuy nhiên, vi khuẩn này không thực hiện kiểu glycosyl hóa giống tế bào người; một số protein có thể tạo thể vùi, cần quy trình hòa tan và tái cuộn gập. Nội độc tố của vi khuẩn Gram âm cũng phải được kiểm soát chặt chẽ.</p>
+                        <div class="text-rose-700 font-semibold">Hạn chế: Không có hệ glycosyl hóa kiểu tế bào người; một số protein dễ tạo thể vùi (inclusion bodies).</div>
                     </div>
 
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
                         <span class="font-extrabold text-tealmed-600 text-sm block">2. Nấm Men (Saccharomyces cerevisiae / Pichia)</span>
-                        <p class="text-slate-600">Ví dụ nổi tiếng nhất là vaccine viêm gan B tái tổ hợp, là vaccine tái tổ hợp đầu tiên được sử dụng quy mô lớn trên toàn cầu.</p>
-                        <div class="text-amber-700 font-semibold">Đặc điểm: Có biến đổi PTM cơ bản, tiết protein trực tiếp ra môi trường.</div>
+                        <p class="text-slate-600">Nấm men Saccharomyces cerevisiae là hệ thống sản xuất kháng nguyên HBsAg trong các vaccine viêm gan B tái tổ hợp. Pichia pastoris (Komagataella phaffii) cũng được dùng trong sản xuất protein tái tổ hợp. Nấm men dễ nuôi cấy và có một số cơ chế biến đổi sau dịch mã, nhưng kiểu glycosyl hóa không hoàn toàn giống tế bào người.</p>
+                        <div class="text-amber-700 font-semibold">Đặc điểm: Có thể thực hiện một số PTM và tiết protein; mức độ phù hợp phụ thuộc từng protein và chủng nấm men.</div>
                     </div>
 
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
                         <span class="font-extrabold text-sky-700 text-sm block">3. Tế Bào Côn Trùng (Hệ Baculovirus)</span>
-                        <p class="text-slate-600">Thường được sử dụng để sản xuất các protein phức tạp hoặc hạt virus giả (VLP), ví dụ vaccine HPV và vaccine COVID-19 Novavax đều áp dụng công nghệ tương tự.</p>
+                        <p class="text-slate-600">Hệ baculovirus – tế bào côn trùng được dùng để biểu hiện protein tái tổ hợp và tạo VLP. Đây là nền tảng sản xuất kháng nguyên của vaccine COVID-19 Novavax (NVX-CoV2373/Nuvaxovid). Không phải mọi vaccine HPV đều dùng hệ này: Cervarix sử dụng tế bào côn trùng, trong khi Gardasil 9 sản xuất protein L1 trong nấm men.</p>
                         <div class="text-slate-600 font-semibold">Đặc điểm: Biểu hiện cấu trúc VLP phức tạp.</div>
                     </div>
 
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
                         <span class="font-extrabold text-purple-700 text-sm block">4. Tế Bào Động Vật Có Vú (CHO)</span>
-                        <p class="text-slate-600">Thực hiện biến đổi sau dịch mã chuẩn xác 100% như người, protein cuộn gập không gian 3D hoàn hảo.</p>
+                        <p class="text-slate-600">Tế bào CHO (Chinese Hamster Ovary) có khả năng gấp cuộn protein và thực hiện nhiều biến đổi sau dịch mã, bao gồm glycosyl hóa. Tuy nhiên, kiểu glycan và một số đặc điểm xử lý protein có thể khác tế bào người; chất lượng cấu trúc phải được đánh giá cho từng sản phẩm, không thể mặc định là giống người 100% hay hoàn hảo tuyệt đối.</p>
                         <div class="text-rose-700 font-semibold">Nhược điểm: Chi phí sản xuất cao, thời gian nuôi cấy lâu.</div>
                     </div>
                 </div>
@@ -329,7 +462,7 @@
                     </div>
                     <h3 class="text-lg font-bold text-slate-900">1. An Toàn Cao</h3>
                     <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Trong quá trình sản xuất hoàn toàn không cần đến mầm bệnh gây bệnh, loại bỏ nguy cơ lây nhiễm do rò rỉ phòng thí nghiệm hoặc bất hoạt không hoàn toàn; bản thân vaccine không chứa vật liệu di truyền virus, không thể gây bệnh.
+                        Với vaccine protein tiểu đơn vị và VLP đã tinh chế, quy trình không cần nuôi cấy toàn bộ tác nhân gây bệnh và thành phẩm không chứa virus sống có khả năng nhân lên. Điều này giảm một số nguy cơ liên quan đến nuôi cấy mầm bệnh hoặc bất hoạt không hoàn toàn. Tuy nhiên, không nên khái quát rằng mọi vaccine tái tổ hợp đều không chứa vật liệu di truyền: vaccine vector virus có bộ gen của vector, còn vaccine DNA/mRNA chứa acid nucleic theo thiết kế. Mọi vaccine vẫn cần được đánh giá an toàn và có thể gây phản ứng sau tiêm.
                     </p>
                 </div>
 
@@ -338,9 +471,9 @@
                     <div class="w-12 h-12 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-xl font-bold">
                         <i class="fa-solid fa-snowflake"></i>
                     </div>
-                    <h3 class="text-lg font-bold text-slate-900">2. Hiệu Quả & Tính Ổn Định Tốt</h3>
+                    <h3 class="text-lg font-bold text-slate-900">2. Kiểm Soát Chất Lượng & Tính Ổn Định</h3>
                     <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Sản xuất protein kháng nguyên có độ tinh khiết cao, dễ dàng đạt được tiêu chuẩn hóa và kiểm soát chất lượng. Ví dụ vaccine tái tổ hợp Novavax có thể bảo quản ổn định ở 2°C đến 8°C, tương thích với chuỗi cung ứng vaccine truyền thống.
+                        Việc xác định rõ trình tự kháng nguyên và kiểm soát quy trình biểu hiện – tinh chế giúp nhà sản xuất chuẩn hóa nhiều thuộc tính chất lượng. Điều kiện bảo quản phụ thuộc từng sản phẩm và dạng bào chế; vaccine Novavax có thể được bảo quản trong khoảng 2°C đến 8°C theo hướng dẫn của sản phẩm, nhưng không thể suy rộng điều kiện này cho tất cả vaccine tái tổ hợp.
                     </p>
                 </div>
 
@@ -367,8 +500,14 @@
                 <div class="w-16 h-1 bg-tealmed-500 mx-auto mt-3 rounded-full"></div>
             </div>
 
+            <div class="flex flex-wrap justify-center gap-2 mb-8" role="group" aria-label="Lọc các giai đoạn lịch sử">
+                <button type="button" onclick="filterTimeline('all')" class="timeline-filter px-3 py-2 rounded-full bg-tealmed-600 text-white text-xs font-bold" aria-pressed="true">Tất cả mốc</button>
+                <button type="button" onclick="filterTimeline('early')" class="timeline-filter px-3 py-2 rounded-full bg-white border border-slate-200 text-slate-600 text-xs font-bold" aria-pressed="false">1970–1980</button>
+                <button type="button" onclick="filterTimeline('middle')" class="timeline-filter px-3 py-2 rounded-full bg-white border border-slate-200 text-slate-600 text-xs font-bold" aria-pressed="false">1990–2000</button>
+                <button type="button" onclick="filterTimeline('recent')" class="timeline-filter px-3 py-2 rounded-full bg-white border border-slate-200 text-slate-600 text-xs font-bold" aria-pressed="false">2010–2026</button>
+            </div>
             <div class="relative border-l-2 border-tealmed-500 ml-4 md:ml-32 space-y-12">
-                <div class="relative pl-8 md:pl-12">
+                <div class="relative pl-8 md:pl-12" data-era="early">
                     <div class="absolute -left-3 top-0 w-6 h-6 rounded-full bg-tealmed-500 text-white flex items-center justify-center text-xs font-bold">1</div>
                     <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
                         <span class="text-xs font-extrabold text-tealmed-600 uppercase tracking-widest">Thập niên 1970 - 1980</span>
@@ -379,24 +518,24 @@
                     </div>
                 </div>
 
-                <div class="relative pl-8 md:pl-12">
+                <div class="relative pl-8 md:pl-12" data-era="middle">
                     <div class="absolute -left-3 top-0 w-6 h-6 rounded-full bg-medical-700 text-white flex items-center justify-center text-xs font-bold">2</div>
                     <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
                         <span class="text-xs font-extrabold text-medical-700 uppercase tracking-widest">Thập niên 1990 - 2000</span>
                         <h3 class="text-lg font-bold text-slate-900 mt-1 mb-2">Sự Trưởng Thành Của Công Nghệ VLP & Tá Dược</h3>
                         <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                            Phát triển thành công hạt giống virus VLP (Virus-Like Particles) tự ngưng kết. Sự ra đời của Gardasil (2006) ngừa ung thư do HPV và Cervarix là minh chứng cho hiệu quả bảo vệ vượt trội không cần mầm bệnh sống.
+                            Các vaccine HPV dựa trên VLP đã đưa công nghệ protein tái tổ hợp vào ứng dụng rộng rãi. Gardasil được cấp phép tại Hoa Kỳ năm 2006; Cervarix được cấp phép tại Hoa Kỳ năm 2009. VLP mô phỏng cấu trúc bên ngoài của virus nhưng không chứa bộ gen virus hoàn chỉnh, do đó không thể tự nhân lên như virus gây bệnh.
                         </p>
                     </div>
                 </div>
 
-                <div class="relative pl-8 md:pl-12">
+                <div class="relative pl-8 md:pl-12" data-era="recent">
                     <div class="absolute -left-3 top-0 w-6 h-6 rounded-full bg-tealmed-500 text-white flex items-center justify-center text-xs font-bold">3</div>
                     <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-                        <span class="text-xs font-extrabold text-tealmed-600 uppercase tracking-widest">Giai đoạn 2017 - 2026</span>
+                        <span class="text-xs font-extrabold text-tealmed-600 uppercase tracking-widest">Giai đoạn 2010 - 2026</span>
                         <h3 class="text-lg font-bold text-slate-900 mt-1 mb-2">Kỷ Nguyên Subunit Cao Cấp, Vector Virus & AI</h3>
                         <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                            Phê duyệt Shingrix (phòng Zona với hệ tá dược AS01B), Novavax NVX-CoV2373 (COVID-19), Flublok (Cúm tái tổ hợp) và ứng dụng Trí tuệ nhân tạo (AlphaFold/Rosetta) trong thiết kế cấu trúc 3D kháng nguyên chính xác tuyệt đối.
+                            Các ví dụ tiêu biểu gồm Flublok phòng cúm (được FDA cấp phép lần đầu năm 2013), Shingrix phòng bệnh zona (kháng nguyên glycoprotein E tái tổ hợp sản xuất trong tế bào CHO, kết hợp tá dược AS01B) và vaccine protein tái tổ hợp Novavax phòng COVID-19. Các công cụ AI như AlphaFold và RoseTTAFold hỗ trợ dự đoán cấu trúc protein, nhưng kết quả dự đoán không thay thế việc kiểm chứng thực nghiệm và không tự chứng minh một epitope sẽ tạo miễn dịch bảo vệ.
                         </p>
                     </div>
                 </div>
@@ -410,38 +549,38 @@
             <div class="text-center max-w-3xl mx-auto mb-16">
                 <span class="text-xs font-black text-tealmed-600 uppercase tracking-widest block mb-1">Chương V</span>
                 <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Quy Trình Production 6 Bước Y Khoa</h2>
-                <p class="text-slate-600 text-xs sm:text-sm mt-2">Nhấp vào từng bước để xem chi tiết kỹ thuật sinh học phân tử</p>
+                <p class="text-slate-600 text-xs sm:text-sm mt-2">Đây là sơ đồ khái quát thường gặp ở vaccine protein tái tổ hợp; trình tự và công đoạn thực tế có thể khác nhau tùy sản phẩm, hệ tế bào chủ và nền tảng vaccine. Nhấp vào từng bước để xem chi tiết kỹ thuật sinh học phân tử</p>
                 <div class="w-16 h-1 bg-tealmed-500 mx-auto mt-3 rounded-full"></div>
             </div>
 
             <!-- Process Tab Buttons -->
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-8">
-                <button onclick="selectProcessStep(1)" id="proc-btn-1" class="step-btn p-3 rounded-xl border-2 border-slate-200 bg-white text-center transition cursor-pointer hover:border-tealmed-500">
+                <button type="button" onclick="selectProcessStep(1)" id="proc-btn-1" class="step-btn p-3 rounded-xl border-2 border-slate-200 bg-white text-center transition cursor-pointer hover:border-tealmed-500">
                     <span class="text-[10px] font-black text-slate-400 uppercase block">Bước 01</span>
                     <i class="fa-solid fa-scissors text-xl text-medical-700 my-1 block"></i>
                     <span class="text-xs font-bold text-slate-800 block">Tách Chiết Gen</span>
                 </button>
-                <button onclick="selectProcessStep(2)" id="proc-btn-2" class="step-btn p-3 rounded-xl border-2 border-slate-200 bg-white text-center transition cursor-pointer hover:border-tealmed-500">
+                <button type="button" onclick="selectProcessStep(2)" id="proc-btn-2" class="step-btn p-3 rounded-xl border-2 border-slate-200 bg-white text-center transition cursor-pointer hover:border-tealmed-500">
                     <span class="text-[10px] font-black text-slate-400 uppercase block">Bước 02</span>
                     <i class="fa-solid fa-dna text-xl text-medical-700 my-1 block"></i>
                     <span class="text-xs font-bold text-slate-800 block">Tạo Plasmid</span>
                 </button>
-                <button onclick="selectProcessStep(3)" id="proc-btn-3" class="step-btn p-3 rounded-xl border-2 border-slate-200 bg-white text-center transition cursor-pointer hover:border-tealmed-500">
+                <button type="button" onclick="selectProcessStep(3)" id="proc-btn-3" class="step-btn p-3 rounded-xl border-2 border-slate-200 bg-white text-center transition cursor-pointer hover:border-tealmed-500">
                     <span class="text-[10px] font-black text-slate-400 uppercase block">Bước 03</span>
                     <i class="fa-solid fa-arrow-right-to-bracket text-xl text-medical-700 my-1 block"></i>
                     <span class="text-xs font-bold text-slate-800 block">Chuyển Gen Host</span>
                 </button>
-                <button onclick="selectProcessStep(4)" id="proc-btn-4" class="step-btn p-3 rounded-xl border-2 border-slate-200 bg-white text-center transition cursor-pointer hover:border-tealmed-500">
+                <button type="button" onclick="selectProcessStep(4)" id="proc-btn-4" class="step-btn p-3 rounded-xl border-2 border-slate-200 bg-white text-center transition cursor-pointer hover:border-tealmed-500">
                     <span class="text-[10px] font-black text-slate-400 uppercase block">Bước 04</span>
                     <i class="fa-solid fa-flask-vial text-xl text-medical-700 my-1 block"></i>
                     <span class="text-xs font-bold text-slate-800 block">Bioreactor</span>
                 </button>
-                <button onclick="selectProcessStep(5)" id="proc-btn-5" class="step-btn p-3 rounded-xl border-2 border-slate-200 bg-white text-center transition cursor-pointer hover:border-tealmed-500">
+                <button type="button" onclick="selectProcessStep(5)" id="proc-btn-5" class="step-btn p-3 rounded-xl border-2 border-slate-200 bg-white text-center transition cursor-pointer hover:border-tealmed-500">
                     <span class="text-[10px] font-black text-slate-400 uppercase block">Bước 05</span>
                     <i class="fa-solid fa-filter text-xl text-medical-700 my-1 block"></i>
                     <span class="text-xs font-bold text-slate-800 block">Sắc Ký Downstream</span>
                 </button>
-                <button onclick="selectProcessStep(6)" id="proc-btn-6" class="step-btn p-3 rounded-xl border-2 border-slate-200 bg-white text-center transition cursor-pointer hover:border-tealmed-500">
+                <button type="button" onclick="selectProcessStep(6)" id="proc-btn-6" class="step-btn p-3 rounded-xl border-2 border-slate-200 bg-white text-center transition cursor-pointer hover:border-tealmed-500">
                     <span class="text-[10px] font-black text-slate-400 uppercase block">Bước 06</span>
                     <i class="fa-solid fa-vial-circle-check text-xl text-medical-700 my-1 block"></i>
                     <span class="text-xs font-bold text-slate-800 block">Tá Dược & QA</span>
@@ -455,12 +594,120 @@
         </div>
     </section>
 
+
+    <!-- Khu vực học tập tương tác: chỉ gồm hai mô phỏng có mục tiêu rõ ràng -->
+    <section id="hoc-tuong-tac" class="py-20 bg-white border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs font-black text-tealmed-600 uppercase tracking-widest block mb-1">Phòng học tương tác</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Hai Mô Phỏng Sinh Học Cốt Lõi</h2>
+                <p class="text-sm text-slate-600 mt-3 leading-relaxed">Các sơ đồ dưới đây là mô hình khái niệm có chọn lọc, giúp hiểu trình tự và quan hệ giữa các thành phần. Chúng không phải ảnh hiển vi, không mô tả theo tỷ lệ thực và không thay thế quy trình thao tác phòng thí nghiệm.</p>
+                <div class="w-16 h-1 bg-tealmed-500 mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <!-- Simulation 1 -->
+            <div class="bg-slate-50 rounded-3xl border border-slate-200 p-5 sm:p-8 shadow-sm mb-10">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-6">
+                    <div>
+                        <span class="text-[10px] font-black uppercase tracking-widest text-tealmed-700">Mô phỏng 01</span>
+                        <h3 class="text-xl sm:text-2xl font-black text-slate-900 mt-1">Từ gen mã hóa đến protein kháng nguyên</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-2">Mô hình tổng quát của một quy trình biểu hiện protein tái tổ hợp; không phải mọi vaccine đều dùng plasmid hoặc cùng một loại tế bào chủ.</p>
+                    </div>
+                    <span class="text-[10px] text-slate-500 bg-white border border-slate-200 rounded-full px-3 py-1.5">4 giai đoạn · Có thể quay lại</span>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-2 mb-6" role="group" aria-label="Các giai đoạn mô phỏng DNA tái tổ hợp">
+                    <button type="button" class="learning-step rounded-xl border-2 border-slate-200 bg-white p-3 text-left" data-sim="gene" data-step="0" aria-current="step"><span class="block text-[10px] font-black text-tealmed-700">01</span><span class="text-xs font-bold">Chọn gen đích</span></button>
+                    <button type="button" class="learning-step rounded-xl border-2 border-slate-200 bg-white p-3 text-left" data-sim="gene" data-step="1"><span class="block text-[10px] font-black text-slate-400">02</span><span class="text-xs font-bold">Tạo cấu trúc biểu hiện</span></button>
+                    <button type="button" class="learning-step rounded-xl border-2 border-slate-200 bg-white p-3 text-left" data-sim="gene" data-step="2"><span class="block text-[10px] font-black text-slate-400">03</span><span class="text-xs font-bold">Đưa vào tế bào chủ</span></button>
+                    <button type="button" class="learning-step rounded-xl border-2 border-slate-200 bg-white p-3 text-left" data-sim="gene" data-step="3"><span class="block text-[10px] font-black text-slate-400">04</span><span class="text-xs font-bold">Biểu hiện & thu nhận</span></button>
+                </div>
+                <div id="gene-sim-panel" class="learning-stage bg-white border border-slate-200 rounded-2xl p-5 sm:p-7 min-h-[245px]" aria-live="polite">
+                    <div class="grid md:grid-cols-5 gap-5 items-center">
+                        <div class="md:col-span-2 flex justify-center items-center min-h-[150px]" id="gene-sim-visual" aria-live="polite">
+                            <svg viewBox="0 0 320 150" class="w-full max-w-sm" role="img" aria-label="Sơ đồ khái niệm đoạn DNA mã hóa kháng nguyên"><path d="M25 45 C75 5 95 85 145 45 S215 5 265 45" fill="none" stroke="#0d9488" stroke-width="5"/><path d="M25 95 C75 135 95 55 145 95 S215 135 265 95" fill="none" stroke="#0284c7" stroke-width="5"/><rect x="112" y="57" width="92" height="27" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="158" y="75" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">Gen đích</text></svg>
+                        </div>
+                        <div class="md:col-span-3">
+                            <div class="text-xs font-black uppercase tracking-widest text-tealmed-700 mb-2" id="gene-sim-kicker">Giai đoạn 1 / 4</div>
+                            <h4 class="text-lg font-black text-slate-900 mb-2" id="gene-sim-title">Xác định trình tự gen mã hóa kháng nguyên</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed" id="gene-sim-desc">Nhà nghiên cứu xác định trình tự DNA mã hóa kháng nguyên cần tạo ra. Trình tự có thể được phân lập từ nguồn phù hợp hoặc thiết kế và tổng hợp nhân tạo dựa trên thông tin trình tự đã biết.</p>
+                            <p class="text-xs text-tealmed-800 bg-teal-50 border-l-4 border-tealmed-500 rounded-r-lg p-3 mt-3" id="gene-sim-note">Điểm cần nhớ: gen mã hóa kháng nguyên là thông tin di truyền; bản thân đoạn DNA không phải protein kháng nguyên.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-between items-center mt-4">
+                    <button type="button" onclick="stepGeneSimulation(-1)" id="gene-sim-prev" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-600 disabled:opacity-40" disabled><i class="fa-solid fa-arrow-left mr-2"></i>Trước</button>
+                    <span class="text-[11px] text-slate-500" id="gene-sim-count">Giai đoạn 1/4</span>
+                    <button type="button" onclick="stepGeneSimulation(1)" id="gene-sim-next" class="px-4 py-2 rounded-xl bg-tealmed-600 hover:bg-tealmed-700 text-white text-xs font-bold">Tiếp theo<i class="fa-solid fa-arrow-right ml-2"></i></button>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-4 leading-relaxed"><strong>Lưu ý khoa học:</strong> cấu trúc vector cần các yếu tố điều hòa phù hợp với hệ chủ. Vi khuẩn/nấm men và tế bào động vật có vú có cách đưa vật liệu di truyền vào khác nhau; biểu hiện protein cũng không đồng nghĩa protein đã đạt cấu trúc, độ tinh sạch hoặc chất lượng dùng làm vaccine.</p>
+            </div>
+
+            <!-- Simulation 2 -->
+            <div class="bg-slate-900 rounded-3xl p-5 sm:p-8 shadow-xl text-white">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-6">
+                    <div>
+                        <span class="text-[10px] font-black uppercase tracking-widest text-tealmed-300">Mô phỏng 02</span>
+                        <h3 class="text-xl sm:text-2xl font-black mt-1">Cơ thể nhận diện kháng nguyên protein như thế nào?</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-2">Mô hình đáp ứng miễn dịch điển hình với kháng nguyên protein ngoại sinh; các nhánh miễn dịch thực tế có thể phức tạp và khác nhau tùy vaccine.</p>
+                    </div>
+                    <span class="text-[10px] text-slate-300 bg-white/10 border border-white/20 rounded-full px-3 py-1.5">4 giai đoạn · Không mô phỏng định lượng</span>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-2 mb-6" role="group" aria-label="Các giai đoạn đáp ứng miễn dịch">
+                    <button type="button" class="learning-step rounded-xl border-2 border-white/20 bg-white/5 p-3 text-left text-white" data-sim="immune" data-step="0" aria-current="step"><span class="block text-[10px] font-black text-tealmed-300">01</span><span class="text-xs font-bold">Tiếp nhận kháng nguyên</span></button>
+                    <button type="button" class="learning-step rounded-xl border-2 border-white/20 bg-white/5 p-3 text-left text-white" data-sim="immune" data-step="1"><span class="block text-[10px] font-black text-slate-400">02</span><span class="text-xs font-bold">Trình diện MHC II</span></button>
+                    <button type="button" class="learning-step rounded-xl border-2 border-white/20 bg-white/5 p-3 text-left text-white" data-sim="immune" data-step="2"><span class="block text-[10px] font-black text-slate-400">03</span><span class="text-xs font-bold">BCR & hỗ trợ Tfh</span></button>
+                    <button type="button" class="learning-step rounded-xl border-2 border-white/20 bg-white/5 p-3 text-left text-white" data-sim="immune" data-step="3"><span class="block text-[10px] font-black text-slate-400">04</span><span class="text-xs font-bold">Kháng thể & trí nhớ</span></button>
+                </div>
+                <div id="immune-sim-panel" class="learning-stage bg-slate-800 border border-slate-700 rounded-2xl p-5 sm:p-7 min-h-[245px]" aria-live="polite">
+                    <div class="grid md:grid-cols-5 gap-5 items-center">
+                        <div class="md:col-span-2 flex justify-center items-center min-h-[160px]" id="immune-sim-visual" aria-live="polite">
+                            <svg viewBox="0 0 320 160" class="w-full max-w-sm" role="img" aria-label="Sơ đồ khái niệm tế bào tua tiếp nhận protein ngoại sinh"><circle cx="145" cy="75" r="45" fill="#0f766e" stroke="#5eead4" stroke-width="3"/><circle cx="145" cy="75" r="16" fill="#99f6e4"/><g fill="#fbbf24"><circle cx="35" cy="40" r="6"/><circle cx="55" cy="72" r="5"/><circle cx="34" cy="111" r="6"/></g><text x="145" y="145" text-anchor="middle" font-size="11" fill="#ccfbf1">Tế bào tua (sơ đồ)</text></svg>
+                        </div>
+                        <div class="md:col-span-3">
+                            <div class="text-xs font-black uppercase tracking-widest text-tealmed-300 mb-2" id="immune-sim-kicker">Giai đoạn 1 / 4</div>
+                            <h4 class="text-lg font-black mb-2" id="immune-sim-title">Tế bào trình diện kháng nguyên tiếp nhận protein</h4>
+                            <p class="text-sm text-slate-300 leading-relaxed" id="immune-sim-desc">Tế bào trình diện kháng nguyên chuyên nghiệp, đặc biệt là tế bào tua, có thể thu nhận protein ngoại sinh, xử lý thành các peptide và chuẩn bị trình diện cho tế bào T.</p>
+                            <p class="text-xs text-tealmed-100 bg-teal-900/50 border-l-4 border-tealmed-400 rounded-r-lg p-3 mt-3" id="immune-sim-note">Kháng nguyên không tự “đi tìm” tế bào miễn dịch; việc thu nhận và xử lý do tế bào miễn dịch thực hiện.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-between items-center mt-4">
+                    <button type="button" onclick="stepImmuneSimulation(-1)" id="immune-sim-prev" class="px-4 py-2 rounded-xl border border-white/30 text-xs font-bold text-slate-200 disabled:opacity-40" disabled><i class="fa-solid fa-arrow-left mr-2"></i>Trước</button>
+                    <span class="text-[11px] text-slate-300" id="immune-sim-count">Giai đoạn 1/4</span>
+                    <button type="button" onclick="stepImmuneSimulation(1)" id="immune-sim-next" class="px-4 py-2 rounded-xl bg-tealmed-500 hover:bg-tealmed-400 text-slate-950 text-xs font-bold">Tiếp theo<i class="fa-solid fa-arrow-right ml-2"></i></button>
+                </div>
+                <div class="mt-5 bg-white/5 border border-white/10 rounded-xl p-4">
+                    <h4 class="text-xs font-black text-tealmed-200 mb-2">Nhánh trình diện chéo (không phải kết quả mặc định)</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed">Một số tế bào trình diện kháng nguyên chuyên biệt có thể đưa peptide có nguồn gốc ngoại sinh lên MHC I (trình diện chéo), từ đó góp phần hoạt hóa tế bào T CD8+. Mức độ xảy ra phụ thuộc loại kháng nguyên, tế bào, tá dược và bối cảnh miễn dịch; không nên hiểu rằng mọi vaccine protein đều tạo đáp ứng CD8+ mạnh.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Từ điển thuật ngữ -->
+    <section id="tu-dien" class="py-20 bg-slate-50 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-xs font-black text-tealmed-600 uppercase tracking-widest block mb-1">Tra cứu nhanh</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Từ Điển Thuật Ngữ Sinh Học</h2>
+                <p class="text-sm text-slate-600 mt-3">Tra cứu các thuật ngữ xuất hiện trong báo cáo. Định nghĩa được viết ngắn gọn để hỗ trợ học tập, không thay thế mô tả chuyên ngành đầy đủ.</p>
+                <div class="w-16 h-1 bg-tealmed-500 mx-auto mt-3 rounded-full"></div>
+            </div>
+            <div class="max-w-2xl mx-auto mb-6 relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                <input id="glossary-search" type="search" oninput="filterGlossary(this.value)" placeholder="Tìm thuật ngữ: plasmid, CHO, VLP, MHC..." class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-tealmed-500" aria-label="Tìm thuật ngữ trong từ điển">
+            </div>
+            <div id="glossary-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" aria-live="polite"></div>
+            <p id="glossary-empty" class="hidden text-center text-sm text-slate-500 mt-6">Không tìm thấy thuật ngữ phù hợp.</p>
+        </div>
+    </section>
+
     <!-- Chương 6: Phân Loại Nền Tảng Vaccine -->
     <section id="phan-loai" class="py-20 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-16">
                 <span class="text-xs font-black text-tealmed-600 uppercase tracking-widest block mb-1">Chương VI</span>
-                <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Phân Loại Nền Tảng Vaccine Tái Tổ Hợp</h2>
+                <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Các Nền Tảng Vaccine Liên Quan Đến Công Nghệ Tái Tổ Hợp</h2>
                 <div class="w-16 h-1 bg-tealmed-500 mx-auto mt-3 rounded-full"></div>
             </div>
 
@@ -472,7 +719,7 @@
                         </div>
                         <h3 class="text-base font-bold text-slate-900 mb-2">1. Subunit Protein (Tiểu Đơn Vị)</h3>
                         <p class="text-xs text-slate-600 leading-relaxed mb-4">
-                            Chứa đoạn protein kháng nguyên đặc hiệu tinh sạch. An toàn tuyệt đối, bảo quản dễ dàng từ 2-8°C.
+                            Chứa protein kháng nguyên đặc hiệu được sản xuất và tinh chế. Không có tác nhân gây bệnh sống có khả năng nhân lên, nhưng vẫn có thể gây phản ứng miễn dịch và phản ứng sau tiêm. Điều kiện bảo quản tùy từng sản phẩm.
                         </p>
                     </div>
                     <span class="text-[10px] font-bold text-tealmed-600 bg-white p-2 rounded border border-slate-200">Ví dụ: Engerix-B, Novavax, Shingrix</span>
@@ -485,7 +732,7 @@
                         </div>
                         <h3 class="text-base font-bold text-slate-900 mb-2">2. Virus-Like Particles (VLP)</h3>
                         <p class="text-xs text-slate-600 leading-relaxed mb-4">
-                            Vỏ protein tự ngưng kết thành cấu trúc hình học 3D giống hệt virus thật nhưng rỗng ruột (không chứa DNA/RNA).
+                            Các protein cấu trúc tự lắp ráp thành hạt có hình thái gần giống virus. VLP của vaccine HPV không chứa bộ gen HPV, vì vậy không thể nhân lên như virus hoàn chỉnh. Đặc điểm thành phần cụ thể tùy loại VLP.
                         </p>
                     </div>
                     <span class="text-[10px] font-bold text-tealmed-600 bg-white p-2 rounded border border-slate-200">Ví dụ: Gardasil 9 (HPV), Cervarix</span>
@@ -498,7 +745,7 @@
                         </div>
                         <h3 class="text-base font-bold text-slate-900 mb-2">3. Recombinant Viral Vector</h3>
                         <p class="text-xs text-slate-600 leading-relaxed mb-4">
-                            Dùng virus vô hại (Adenovirus) làm xe chở gen mã hóa kháng nguyên vào tế bào người để tự tổng hợp protein.
+                            Sử dụng một virus vector đã được biến đổi để mang gen mã hóa kháng nguyên vào tế bào. Vector có thể còn vật liệu di truyền của chính nó và được thiết kế để không hoặc hạn chế khả năng nhân lên; đây là nền tảng khác với vaccine protein tiểu đơn vị.
                         </p>
                     </div>
                     <span class="text-[10px] font-bold text-tealmed-600 bg-white p-2 rounded border border-slate-200">Ví dụ: AstraZeneca, J&J, Sputnik V</span>
@@ -509,13 +756,16 @@
                         <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-lg font-bold mb-3">
                             <i class="fa-solid fa-dna"></i>
                         </div>
-                        <h3 class="text-base font-bold text-slate-900 mb-2">4. DNA/RNA Recombinant Derived</h3>
+                        <h3 class="text-base font-bold text-slate-900 mb-2">4. Nền Tảng Acid Nucleic (DNA/mRNA)</h3>
                         <p class="text-xs text-slate-600 leading-relaxed mb-4">
-                            Đưa mã di truyền mRNA hoặc Plasmid DNA tổng hợp tái tổ hợp vào cơ thể để tế bào tự sản xuất kháng nguyên.
+                            Vaccine mRNA đưa phân tử mRNA vào tế bào chất; vaccine DNA đưa plasmid DNA vào tế bào để tế bào tạo mRNA rồi tổng hợp kháng nguyên. Đây là các nền tảng acid nucleic, không phải vaccine protein tái tổ hợp đã được sản xuất sẵn rồi tinh chế.
                         </p>
                     </div>
-                    <span class="text-[10px] font-bold text-tealmed-600 bg-white p-2 rounded border border-slate-200">Ví dụ: Pfizer-BioNTech, Moderna</span>
+                    <span class="text-[10px] font-bold text-tealmed-600 bg-white p-2 rounded border border-slate-200">Ví dụ: một số vaccine COVID-19 mRNA; vaccine DNA trong một số chỉ định</span>
                 </div>
+            </div>
+            <div class="mt-8 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-xs sm:text-sm text-amber-950 leading-relaxed">
+                <strong>Lưu ý về cách phân loại:</strong> Bốn nhóm trên là các nền tảng vaccine có liên hệ với công nghệ sinh học tái tổ hợp, không phải tất cả đều là “vaccine protein tái tổ hợp” theo cùng một nghĩa. Vaccine tiểu đơn vị và VLP thường chứa kháng nguyên protein được sản xuất bằng hệ biểu hiện; vaccine vector virus mang gen trong một vector virus đã biến đổi; vaccine DNA/mRNA đưa thông tin di truyền để tế bào người tạo kháng nguyên. Vì vậy, khi so sánh cần nêu rõ đang nói đến nền tảng nào.
             </div>
         </div>
     </section>
@@ -525,7 +775,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-16">
                 <span class="text-xs font-black text-tealmed-600 uppercase tracking-widest block mb-1">Chương VII</span>
-                <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Bảng So Sánh 6 Tiêu Chí Chuyên Sâu</h2>
+                <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">So Sánh Một Số Nền Tảng Vaccine</h2>
                 <div class="w-16 h-1 bg-tealmed-500 mx-auto mt-3 rounded-full"></div>
             </div>
 
@@ -544,42 +794,53 @@
                     <tbody class="divide-y divide-slate-200 font-medium text-xs">
                         <tr class="hover:bg-slate-50">
                             <td class="p-4 font-bold text-slate-900 bg-slate-100">1. Độ An Toàn & Độc Tính</td>
-                            <td class="p-4 bg-teal-50/50 text-emerald-800 font-semibold">Cực kỳ an toàn. 0% nguy cơ tái khôi phục độc lực mầm bệnh.</td>
-                            <td class="p-4 text-slate-600">Có rủi ro nếu quá trình bất hoạt không triệt để.</td>
-                            <td class="p-4 text-slate-600">An toàn cao, có thể gây phản ứng viêm nhẹ tức thời.</td>
+                            <td class="p-4 bg-teal-50/50 text-emerald-800 font-semibold">Protein/VLP tinh chế không chứa mầm bệnh sống có khả năng nhân lên. Không áp dụng mô tả này cho vector virus; mọi vaccine đều cần đánh giá an toàn.</td>
+                            <td class="p-4 text-slate-600">Không nhân lên; chất lượng bất hoạt và kiểm soát quy trình vẫn rất quan trọng.</td>
+                            <td class="p-4 text-slate-600">Không chứa virus sống có khả năng nhân lên; phản ứng thường gặp và nguy cơ hiếm gặp cần xem theo từng sản phẩm, không nên gộp thành một mức an toàn chung.</td>
                         </tr>
                         <tr class="hover:bg-slate-50">
                             <td class="p-4 font-bold text-slate-900 bg-slate-100">2. Chuỗi Lạnh Bảo Quản</td>
-                            <td class="p-4 bg-teal-50/50 text-emerald-800 font-semibold">Rất thuận tiện: Bảo quản ở tủ lạnh chuẩn 2°C - 8°C.</td>
-                            <td class="p-4 text-slate-600">Thuận tiện: Bảo quản tủ lạnh 2°C - 8°C.</td>
-                            <td class="p-4 text-rose-700 font-semibold">Phức tạp: Cần hệ thống đông lạnh sâu (-80°C đến -20°C).</td>
+                            <td class="p-4 bg-teal-50/50 text-emerald-800 font-semibold">Tùy sản phẩm và công thức; một số vaccine protein bảo quản 2°C - 8°C, nhưng không phải quy tắc chung cho toàn nền tảng.</td>
+                            <td class="p-4 text-slate-600">Điều kiện bảo quản phụ thuộc loại vaccine bất hoạt và nhãn sản phẩm; nhiều loại cần 2°C - 8°C nhưng không nên coi đây là quy tắc tuyệt đối.</td>
+                            <td class="p-4 text-slate-600">Tùy sản phẩm, công thức và dạng đóng gói; một số chế phẩm cần đông lạnh, một số có thể bảo quản lạnh trong khoảng thời gian xác định.</td>
                         </tr>
                         <tr class="hover:bg-slate-50">
                             <td class="p-4 font-bold text-slate-900 bg-slate-100">3. Độ Tinh Sạch Kháng Nguyên</td>
-                            <td class="p-4 bg-teal-50/50 text-emerald-800 font-semibold">Cao nhất (>98%), loại bỏ triệt để protein và nội độc tố.</td>
-                            <td class="p-4 text-slate-600">Trung bình, lẫn nhiều mảnh vỏ vi sinh vật gây sốt.</td>
-                            <td class="p-4 text-slate-600">Tinh sạch cao nhờ tổng hợp hóa sinh phân tử.</td>
+                            <td class="p-4 bg-teal-50/50 text-emerald-800 font-semibold">Có thể đạt độ tinh sạch cao; giới hạn tạp chất và tiêu chuẩn chấp nhận được quy định riêng cho từng sản phẩm. Không có ngưỡng >98% chung cho mọi vaccine.</td>
+                            <td class="p-4 text-slate-600">Thành phần phụ thuộc quy trình bất hoạt và tinh chế; không thể mặc định mọi vaccine bất hoạt đều lẫn nhiều tạp chất gây sốt.</td>
+                            <td class="p-4 text-slate-600">Thành phần và tạp chất tồn dư phụ thuộc quy trình tổng hợp, tinh chế và tiêu chuẩn của từng sản phẩm.</td>
                         </tr>
                         <tr class="hover:bg-slate-50">
                             <td class="p-4 font-bold text-slate-900 bg-slate-100">4. Khả Năng Mở Rộng Bioreactor</td>
-                            <td class="p-4 bg-teal-50/50 text-emerald-800 font-semibold">Rất lớn nhờ các bình lên men công nghiệp hàng ngàn lít.</td>
-                            <td class="p-4 text-slate-600">Hạn chế do phụ thuộc vào nuôi cấy virus/phôi gà.</td>
-                            <td class="p-4 text-slate-600">Rất nhanh nhờ phản ứng tổng hợp enzyme in-vitro.</td>
+                            <td class="p-4 bg-teal-50/50 text-emerald-800 font-semibold">Có thể mở rộng quy mô bằng hệ thống nuôi cấy phù hợp; mức độ thuận lợi tùy protein và hệ tế bào chủ.</td>
+                            <td class="p-4 text-slate-600">Phụ thuộc loại vaccine và hệ thống sản xuất; một số vaccine dùng nuôi cấy tế bào hoặc trứng, một số dùng quy trình khác.</td>
+                            <td class="p-4 text-slate-600">Quy trình tạo mRNA có thể linh hoạt và mở rộng, nhưng vẫn cần sản xuất, tinh chế, đóng gói và kiểm soát chất lượng.</td>
                         </tr>
                         <tr class="hover:bg-slate-50">
                             <td class="p-4 font-bold text-slate-900 bg-slate-100">5. Kích Hoạt T-cell CD8+</td>
-                            <td class="p-4 text-slate-700">Cần có tá dược chuyên biệt (AS01B, Matrix-M) hoặc dạng VLP.</td>
-                            <td class="p-4 text-slate-600">Yếu, chủ yếu kích thích miễn dịch thể dịch (B-cell).</td>
-                            <td class="p-4 text-emerald-800 font-semibold">Mạnh mẽ nhờ protein tổng hợp trực tiếp nội bào.</td>
+                            <td class="p-4 text-slate-700">Protein ngoại sinh thường kích hoạt MHC II; trình diện chéo qua MHC I có thể xảy ra nhưng phụ thuộc kháng nguyên, tá dược và tế bào trình diện.</td>
+                            <td class="p-4 text-slate-600">Tùy sản phẩm; có thể tạo đáp ứng kháng thể và tế bào T ở mức độ khác nhau.</td>
+                            <td class="p-4 text-emerald-800 font-semibold">Có thể kích hoạt trình diện kháng nguyên qua MHC I, nhưng mức đáp ứng phụ thuộc công thức, liều và cơ địa.</td>
                         </tr>
                         <tr class="hover:bg-slate-50">
                             <td class="p-4 font-bold text-slate-900 bg-slate-100">6. Chi Phí R&D & Phát Triển</td>
                             <td class="p-4 text-slate-700">Trung bình - Cao (quá trình biểu hiện và tinh chế protein phức tạp).</td>
-                            <td class="p-4 text-slate-600">Thấp nhất (công nghệ truyền thống lâu đời).</td>
-                            <td class="p-4 text-slate-600">Rất cao cho nghiên cứu ban đầu, thấp khi sản xuất hàng loạt.</td>
+                            <td class="p-4 text-slate-600">Không thể xếp hạng chung; chi phí thay đổi theo tác nhân, quy trình và quy mô.</td>
+                            <td class="p-4 text-slate-600">Chi phí nghiên cứu, tổng hợp mRNA, đóng gói hạt nano lipid và sản xuất quy mô lớn phụ thuộc công thức, cơ sở sản xuất và quy mô; không có thứ hạng chi phí cố định cho toàn nền tảng.</td>
                         </tr>
                     </tbody>
                 </table>
+            </div>
+            <div class="mt-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5">
+                    <div><h3 class="text-lg font-black text-slate-900">Khám phá từng nền tảng</h3><p class="text-xs text-slate-500 mt-1">Chọn nền tảng để xem cách hoạt động và điểm cần lưu ý.</p></div>
+                    <label class="text-xs font-bold text-slate-600">Nền tảng
+                        <select id="platform-explorer-select" onchange="renderPlatformExplorer(this.value)" class="ml-2 border border-slate-300 rounded-lg px-3 py-2 bg-white text-sm">
+                            <option value="protein">Protein tái tổ hợp</option><option value="vlp">VLP</option><option value="vector">Vector virus</option><option value="mrna">mRNA</option><option value="dna">DNA</option>
+                        </select>
+                    </label>
+                </div>
+                <div id="platform-explorer-panel" class="grid md:grid-cols-3 gap-4" aria-live="polite"></div>
             </div>
         </div>
     </section>
@@ -598,7 +859,7 @@
                     <span class="w-8 h-8 rounded-lg bg-tealmed-500/20 text-tealmed-400 font-bold flex items-center justify-center text-sm">1</span>
                     <h3 class="font-bold text-white text-sm">Bắt Giữ Kháng Nguyên (APC)</h3>
                     <p class="text-xs text-slate-300 leading-relaxed">
-                        Tế bào Dạng sợi (Dendritic Cells) thực bào protein tái tổ hợp tại vị trí tiêm và di chuyển về hạch bạch huyết.
+                        Tế bào tua (dendritic cells) là một nhóm tế bào trình diện kháng nguyên chuyên nghiệp. Chúng thu nhận kháng nguyên tại vị trí tiêm, xử lý kháng nguyên và có thể di chuyển đến hạch bạch huyết để hoạt hóa tế bào T. Đại thực bào và tế bào B cũng có thể tham gia trình diện kháng nguyên.
                     </p>
                 </div>
 
@@ -606,7 +867,7 @@
                     <span class="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center text-sm">2</span>
                     <h3 class="font-bold text-white text-sm">Trình Diện MHC Class II</h3>
                     <p class="text-xs text-slate-300 leading-relaxed">
-                        Protein ngoại bào bị phân cắt trong Endosome thành các peptide ngắn và nạp lên MHC Class II để kích hoạt T-helper CD4+.
+                        Protein ngoại bào thường được thu nhận vào các túi nội bào, phân cắt thành peptide và trình diện trên MHC lớp II. Tế bào T CD4+ nhận diện phức hợp này; một phần biệt hóa thành tế bào T hỗ trợ nang (Tfh), hỗ trợ tế bào B tạo kháng thể có ái lực cao và tế bào B nhớ.
                     </p>
                 </div>
 
@@ -614,7 +875,7 @@
                     <span class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold flex items-center justify-center text-sm">3</span>
                     <h3 class="font-bold text-white text-sm">Trình Diện Chéo MHC Class I</h3>
                     <p class="text-xs text-slate-300 leading-relaxed">
-                        Kháng nguyên ngoại bào chuyển sang con đường MHC Class I giúp kích hoạt T-độc tế bào CD8+ tiêu diệt mầm bệnh.
+                        Một số tế bào trình diện kháng nguyên chuyên biệt có thể đưa kháng nguyên ngoại bào vào con đường MHC lớp I (trình diện chéo), từ đó hoạt hóa tế bào T CD8+. Tế bào T CD8+ nhận diện và tiêu diệt tế bào nhiễm bệnh hoặc tế bào mang kháng nguyên phù hợp, chứ không trực tiếp tiêu diệt các virus tự do trong dịch thể.
                     </p>
                 </div>
 
@@ -622,7 +883,7 @@
                     <span class="w-8 h-8 rounded-lg bg-purple-500/20 text-purple-400 font-bold flex items-center justify-center text-sm">4</span>
                     <h3 class="font-bold text-white text-sm">Tương Bào & Miễn Dịch Ký Ức</h3>
                     <p class="text-xs text-slate-300 leading-relaxed">
-                        Tế bào B biệt hóa thành Tương bào tiết ra lượng lớn kháng thể IgG trung hòa đặc hiệu và tạo các tế bào B ký ức lâu dài.
+                        Khi được hoạt hóa với sự hỗ trợ thích hợp của tế bào T hỗ trợ, tế bào B có thể biệt hóa thành tương bào tiết kháng thể và tế bào B nhớ. Một phần kháng thể có khả năng trung hòa tác nhân gây bệnh; không phải mọi kháng thể IgG đều có chức năng trung hòa.
                     </p>
                 </div>
             </div>
@@ -634,7 +895,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-16">
                 <span class="text-xs font-black text-tealmed-600 uppercase tracking-widest block mb-1">Chương IX</span>
-                <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Ứng Dụng Đại Diện & Tiến Trển Mới</h2>
+                <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Ứng Dụng Đại Diện & Tiến Triển Mới</h2>
                 <div class="w-16 h-1 bg-tealmed-500 mx-auto mt-3 rounded-full"></div>
             </div>
 
@@ -645,7 +906,7 @@
                         <span class="text-[10px] font-bold bg-tealmed-100 text-tealmed-800 px-2 py-0.5 rounded">Engerix-B / Recombivax HB</span>
                         <h3 class="font-bold text-slate-900 text-sm">Vaccine Viêm Gan B Tái Tổ Hợp</h3>
                         <p class="text-xs text-slate-600 leading-relaxed">
-                            Vaccine tái tổ hợp được sử dụng lâm sàng sớm nhất, thay thế vaccine huyết tương trước đây, giải quyết triệt để vấn đề an toàn nguồn nguyên liệu.
+                            Recombivax HB và Engerix-B là các vaccine viêm gan B sản xuất bằng công nghệ tái tổ hợp. Nền tảng này tránh phải thu nhận kháng nguyên HBsAg từ huyết tương người, qua đó thay đổi nguồn nguyên liệu sản xuất; điều đó không có nghĩa mọi nguy cơ an toàn của vaccine được loại bỏ hoàn toàn.
                         </p>
                     </div>
                 </div>
@@ -656,7 +917,7 @@
                         <span class="text-[10px] font-bold bg-sky-100 text-sky-800 px-2 py-0.5 rounded">Gardasil 9 (VLP)</span>
                         <h3 class="font-bold text-slate-900 text-sm">Vaccine HPV Phòng Ung Thư</h3>
                         <p class="text-xs text-slate-600 leading-relaxed">
-                            Sử dụng công nghệ VLP (hạt virus giả) tái tổ hợp, có thể phòng ngừa hiệu quả ung thư cổ tử cung và các bệnh liên quan khác.
+                            Gardasil 9 sử dụng các protein L1 của 9 týp HPV được biểu hiện trong nấm men Saccharomyces cerevisiae và tự lắp ráp thành VLP. Vaccine giúp phòng các bệnh và ung thư liên quan đến những týp HPV có trong vaccine; không thay thế việc tầm soát ung thư cổ tử cung.
                         </p>
                     </div>
                 </div>
@@ -667,7 +928,7 @@
                         <span class="text-[10px] font-bold bg-purple-100 text-purple-800 px-2 py-0.5 rounded">Novavax (NVX-CoV2373)</span>
                         <h3 class="font-bold text-slate-900 text-sm">Vaccine COVID-19 Novavax</h3>
                         <p class="text-xs text-slate-600 leading-relaxed">
-                            Đại diện tiêu biểu sử dụng công nghệ protein tái tổ hợp nanoparticle, hiệu quả trong thử nghiệm lâm sàng giai đoạn III đối với chủng virus ban đầu đạt khoảng 90%.
+                            NVX-CoV2373 là vaccine protein tái tổ hợp dạng hạt nano, sử dụng kháng nguyên protein gai SARS-CoV-2 cùng tá dược Matrix-M. Trong thử nghiệm PREVENT-19 năm 2021 tại Hoa Kỳ và Mexico, hiệu lực đối với COVID-19 có triệu chứng trong bối cảnh biến thể lưu hành khi đó được ước tính khoảng 90,4%; con số này không đại diện cho hiệu lực ở mọi biến thể hay mọi giai đoạn dịch.
                         </p>
                     </div>
                 </div>
@@ -676,9 +937,9 @@
                     <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=800&q=80" alt="Shingrix and Emerging Vaccines" class="w-full h-44 object-cover">
                     <div class="p-5 space-y-2 flex-1">
                         <span class="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">Lĩnh vực mới nổi</span>
-                        <h3 class="font-bold text-slate-900 text-sm">Sốt Rét, Ebola, HIV</h3>
+                        <h3 class="font-bold text-slate-900 text-sm">Zona & Vaccine Sốt Rét</h3>
                         <p class="text-xs text-slate-600 leading-relaxed">
-                            Phát triển vaccine sốt rét (như RTS,S/AS01 và R21/Matrix-M), cũng như các loại vaccine phức tạp khó phát triển như Ebola, HIV.
+                            Shingrix là vaccine tiểu đơn vị tái tổ hợp phòng zona, chứa glycoprotein E (gE) của virus varicella-zoster được sản xuất trong tế bào CHO, kết hợp tá dược AS01B. Vaccine sốt rét RTS,S/AS01 và R21/Matrix-M cũng sử dụng kháng nguyên tái tổ hợp. Vaccine Ebola rVSV-ZEBOV là vaccine vector virus, còn vaccine HIV vẫn là lĩnh vực nghiên cứu với nhiều thách thức.
                         </p>
                     </div>
                 </div>
@@ -702,7 +963,7 @@
                         <span>Thách Thức Kỹ Thuật & Miễn Dịch</span>
                     </h3>
                     <ul class="space-y-2 text-slate-600 list-disc list-inside leading-relaxed">
-                        <li><strong>Tính sinh miễn dịch tương đối yếu:</strong> Thường cần kết hợp với tá dược mạnh (như Matrix-M) hoặc thiết kế hạt nano.</li>
+                        <li><strong>Mức độ sinh miễn dịch:</strong> Một số kháng nguyên protein tinh sạch có thể cần tá dược hoặc thiết kế dạng hạt để tạo đáp ứng phù hợp. Tuy nhiên, không phải mọi vaccine protein đều cần Matrix-M hay cùng một loại tá dược; công thức được lựa chọn riêng cho từng sản phẩm.</li>
                         <li><strong>Biến đổi sau dịch mã (PTM):</strong> Vi khuẩn thiếu hệ thống Glycosyl hóa khiến protein dễ cuộn gập sai cấu trúc.</li>
                         <li><strong>Chi phí & Chu kỳ sản xuất:</strong> Quy trình biểu hiện và tinh chế protein phức tạp, chi phí R&D và sản xuất có thể cao trong một số trường hợp.</li>
                     </ul>
@@ -714,9 +975,9 @@
                         <span>Xu Hướng AI & Công Nghệ Mới</span>
                     </h3>
                     <ul class="space-y-2 text-slate-600 list-disc list-inside leading-relaxed">
-                        <li><strong>AlphaFold & RosettaFold:</strong> Dự đoán chính xác cấu trúc 3D protein kháng nguyên để thiết kế epitope tối ưu.</li>
-                        <li><strong>Plant Molecular Farming:</strong> Dùng cây trồng di truyền (cây thuốc lá) làm nhà máy sinh học sản xuất vắc-xin giá rẻ.</li>
-                        <li><strong>Thiết kế VLP Đa Năng:</strong> Tự động lắp ráp các hạt giống virus mang đồng thời kháng nguyên của nhiều chủng virus.</li>
+                        <li><strong>AlphaFold & RoseTTAFold:</strong> Hỗ trợ dự đoán cấu trúc không gian của protein, giúp hình thành giả thuyết về cấu trúc và vị trí có thể được hệ miễn dịch nhận diện. Dự đoán cần được kiểm chứng bằng thí nghiệm; cấu trúc dự đoán không tự chứng minh tính sinh miễn dịch hay hiệu quả bảo vệ.</li>
+                        <li><strong>Plant Molecular Farming:</strong> Sử dụng thực vật được biến đổi hoặc biểu hiện gen để sản xuất protein kháng nguyên. Đây là hướng nghiên cứu và phát triển có tiềm năng, nhưng chi phí và khả năng thương mại hóa còn phụ thuộc quy trình tinh chế, kiểm soát chất lượng và quy mô.</li>
+                        <li><strong>Thiết kế VLP đa kháng nguyên:</strong> Nghiên cứu tạo hạt mang nhiều loại hoặc nhiều biến thể kháng nguyên nhằm mở rộng phạm vi nhận diện miễn dịch. Việc lắp ráp ổn định và chứng minh khả năng bảo vệ vẫn cần thử nghiệm thực nghiệm.</li>
                     </ul>
                 </div>
             </div>
@@ -744,6 +1005,8 @@
             </div>
         </div>
     </section>
+
+    </main>
 
     <!-- Footer -->
     <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-800">
@@ -776,8 +1039,8 @@
             1: {
                 title: "Bước 1: Tách Chiết & Phân Lập Gen Đích (Gene Isolation)",
                 icon: "fa-scissors",
-                desc: "Sử dụng enzyme cắt hạn chế (Restriction Endonuclease) để phân lập chính xác đoạn gen mã hóa cho protein kháng nguyên đặc hiệu.",
-                detail: "Đoạn gen sau đó được nhân bản hàng loạt bằng kỹ thuật PCR với các cặp mồi bổ trợ chính xác.",
+                desc: "Xác định trình tự DNA mã hóa kháng nguyên mục tiêu. Gen có thể được phân lập từ vật liệu di truyền phù hợp hoặc thiết kế và tổng hợp nhân tạo theo trình tự đã xác định.",
+                detail: "Sau khi có trình tự gen, nhà nghiên cứu có thể khuếch đại bằng PCR hoặc sử dụng gen tổng hợp. Enzyme cắt giới hạn là một trong các công cụ lắp ráp, không phải phương pháp bắt buộc trong mọi quy trình.",
                 system: "Phân lập gen & PCR",
                 img: "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=800&q=80"
             },
@@ -785,39 +1048,39 @@
                 title: "Bước 2: Tạo Phân Tử DNA Tái Tổ Hợp (Plasmid Vector)",
                 icon: "fa-dna",
                 desc: "Gắn ghép đoạn gen kháng nguyên vào véc-tơ biểu hiện (Plasmid) bằng enzyme nối DNA Ligase.",
-                detail: "Plasmid mang các vùng promoter mạnh (T7/AOX1) để tối ưu hóa hiệu suất phiên mã trong tế bào.",
+                detail: "Plasmid hoặc vector biểu hiện cần có promoter phù hợp với hệ chủ. T7 thường được dùng trong hệ vi khuẩn có RNA polymerase T7; AOX1 thường gắn với một số hệ biểu hiện nấm men Pichia. Hai promoter này không thể thay thế tùy ý cho nhau.",
                 system: "Gắn ghép ADN Plasmid",
                 img: "https://images.unsplash.com/photo-1614935151651-0bea6508db6b?auto=format&fit=crop&w=800&q=80"
             },
             3: {
-                title: "Bước 3: Chuyển Gen Vào Tế Bào Chủ (Transformation)",
+                title: "Bước 3: Đưa Vật Liệu Di Truyền Vào Tế Bào Chủ",
                 icon: "fa-arrow-right-to-bracket",
-                desc: "Đưa plasmid tái tổ hợp vào tế bào chủ qua phương pháp sốc nhiệt hoặc xung điện cao áp (Electroporation).",
-                detail: "Lựa chọn các dòng tế bào đơn bào thích hợp như vi khuẩn E. coli, nấm men Pichia pastoris hoặc tế bào CHO.",
-                system: "Biến thái gen tế bào",
+                desc: "Đưa vector tái tổ hợp vào tế bào chủ bằng phương pháp thích hợp như biến nạp (transformation) hoặc chuyển nhiễm (transfection); lựa chọn kỹ thuật phụ thuộc loại tế bào.",
+                detail: "Ở vi khuẩn và một số nấm men thường dùng thuật ngữ biến nạp (transformation); với tế bào động vật có vú như CHO thường dùng chuyển nhiễm (transfection). Sau đó cần chọn lọc và xác nhận dòng tế bào biểu hiện ổn định hoặc phù hợp.",
+                system: "Đưa gen vào tế bào chủ",
                 img: "https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=800&q=80"
             },
             4: {
-                title: "Bước 4: Nuôi Cấy Lên Men Vi Sinh Bioreactor",
+                title: "Bước 4: Nuôi Cấy / Biểu Hiện Trong Bioreactor",
                 icon: "fa-flask-vial",
-                desc: "Đưa tế bào mang gen tái tổ hợp vào bình lên men sinh học (Bioreactor) dung tích hàng ngàn lít.",
-                detail: "Kiểm soát nghiêm ngặt nhiệt độ, pH, oxy hòa tan và bổ sung chất cảm ứng (IPTG/Methanol) để tổng hợp protein.",
-                system: "Lên men sinh học công nghiệp",
+                desc: "Nuôi cấy tế bào chủ mang cấu trúc di truyền tái tổ hợp trong hệ thống phù hợp, có thể là bình lên men vi sinh hoặc bioreactor nuôi tế bào động vật có vú.",
+                detail: "Kiểm soát nhiệt độ, pH, oxy hòa tan, tốc độ khuấy và nguồn dinh dưỡng. Chất cảm ứng phụ thuộc hệ biểu hiện: IPTG có thể dùng trong một số hệ E. coli, methanol dùng trong một số hệ Pichia; không phải quy trình nào cũng cần các chất này. Tế bào CHO thường được nuôi cấy theo quy trình nuôi tế bào động vật có vú thay vì gọi chung là lên men vi sinh.",
+                system: "Nuôi cấy / biểu hiện sinh học",
                 img: "https://images.unsplash.com/photo-1581093588401-fbb62a02f120?auto=format&fit=crop&w=800&q=80"
             },
             5: {
-                title: "Bước 5: Sắc Ký Tinh Chế Protein Downstream",
+                title: "Bước 5: Thu Hồi & Tinh Chế Protein (Downstream Processing)",
                 icon: "fa-filter",
-                desc: "Tách chiết và tinh sạch protein kháng nguyên bằng các hệ thống sắc ký trao đổi ion và sắc ký ái lực.",
-                detail: "Loại bỏ hoàn toàn nội độc tố endotoxin và các protein nội bào của tế bào chủ, đạt độ tinh sạch >98%.",
+                desc: "Thu hồi protein từ dịch nuôi cấy hoặc tế bào, sau đó tinh chế bằng các bước lọc, kết tủa và/hoặc sắc ký trao đổi ion, sắc ký ái lực tùy đặc tính sản phẩm.",
+                detail: "Mục tiêu là giảm protein tế bào chủ, DNA tồn dư, nội độc tố (đặc biệt khi dùng E. coli Gram âm), tác nhân quy trình và các tạp chất khác xuống giới hạn đã thẩm định. Không thể khẳng định loại bỏ tuyệt đối mọi tạp chất hoặc áp dụng một ngưỡng tinh sạch >98% cho tất cả sản phẩm; tiêu chuẩn được quy định riêng theo vaccine.",
                 system: "Sắc ký tinh chế cao cấp",
                 img: "https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&w=800&q=80"
             },
             6: {
                 title: "Bước 6: Phối Trộn Tá Dược, Đóng Lọ & Kiểm Định QA/QC",
                 icon: "fa-vial-circle-check",
-                desc: "Kháng nguyên tinh khiết được phối chế với hệ thống tá dược (AS01B, Matrix-M, Alum) để tăng độ kích thích miễn dịch.",
-                detail: "Trải qua kiểm định chất lượng vô trùng, độc tính và hiệu lực bảo vệ trước khi phát hành lô thương mại.",
+                desc: "Kháng nguyên được phối chế với tá dược và các thành phần công thức phù hợp. AS01B, Matrix-M và muối nhôm là những hệ tá dược khác nhau, được lựa chọn theo từng vaccine chứ không thể thay thế tùy ý.",
+                detail: "Lô vaccine được kiểm tra các thuộc tính như định danh, hàm lượng/hiệu lực, độ tinh khiết, vô trùng, nội độc tố hoặc tạp chất tồn dư khi phù hợp, độ ổn định và các tiêu chí chất lượng khác. Chỉ lô đáp ứng tiêu chuẩn đã thiết lập mới được xem xét xuất xưởng.",
                 system: "Đóng gói & Kiểm định y khoa",
                 img: "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=800&q=80"
             }
@@ -866,6 +1129,434 @@
 
         selectProcessStep(1);
 
+        // =========================================================================
+        // SMART SEARCH ENGINE (Indexing toàn bộ chương mục, bước quy trình & câu hỏi)
+        // =========================================================================
+        let searchIndex = [];
+        let activeSearchIndex = 0;
+        let currentFilteredResults = [];
+
+        function normalizeVietnamese(str) {
+            return str
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/đ/g, "d")
+                .trim();
+        }
+
+        function buildSmartSearchIndex() {
+            const items = [];
+
+            // 1. Index các Chương (Sections) & các thẻ/mục con bên trong
+            const sections = document.querySelectorAll('section[id]');
+            sections.forEach(sec => {
+                const secId = sec.id;
+                if (secId === 'trac-nghiem') return; // Quiz sẽ được index riêng từng câu
+
+                const chapterTag = sec.querySelector('span.uppercase')?.innerText?.trim() || 'Chuyên mục';
+                const heading = sec.querySelector('h2')?.innerText?.trim() || '';
+                const paragraphs = Array.from(sec.querySelectorAll('p, li, td')).map(el => el.innerText.trim()).join(' ');
+
+                items.push({
+                    type: 'chapter',
+                    badge: chapterTag,
+                    icon: 'fa-book-medical',
+                    title: heading,
+                    snippet: paragraphs.slice(0, 165) + '...',
+                    fullText: heading + ' ' + paragraphs,
+                    targetId: secId,
+                    actionType: 'scroll'
+                });
+
+                // Index chi tiết từng thẻ con (h3 + mô tả)
+                sec.querySelectorAll('h3').forEach((h3, idx) => {
+                    const cardTitle = h3.innerText.trim();
+                    const parentCard = h3.closest('div');
+                    const cardBody = parentCard ? parentCard.innerText.replace(cardTitle, '').trim() : '';
+                    if (cardTitle && cardBody.length > 20) {
+                        const subId = `${secId}-sub-${idx}`;
+                        if (parentCard && !parentCard.id) parentCard.id = subId;
+                        items.push({
+                            type: 'topic',
+                            badge: heading,
+                            icon: 'fa-microscope',
+                            title: cardTitle,
+                            snippet: cardBody.slice(0, 150) + '...',
+                            fullText: cardTitle + ' ' + cardBody,
+                            targetId: parentCard?.id || secId,
+                            actionType: 'scroll'
+                        });
+                    }
+                });
+            });
+
+            // 2. Index dữ liệu động 6 bước quy trình
+            Object.keys(processStepsData).forEach(stepKey => {
+                const step = processStepsData[stepKey];
+                items.push({
+                    type: 'process',
+                    badge: 'Chương V • Quy trình sản xuất',
+                    icon: step.icon,
+                    title: step.title,
+                    snippet: step.desc + ' ' + step.detail,
+                    fullText: step.title + ' ' + step.desc + ' ' + step.detail + ' ' + step.system,
+                    targetId: 'quy-trinh',
+                    stepNumber: parseInt(stepKey),
+                    actionType: 'process'
+                });
+            });
+
+            // 3. Index 15 câu hỏi trắc nghiệm
+            quizData.forEach((q, qIdx) => {
+                items.push({
+                    type: 'quiz',
+                    badge: 'Trắc nghiệm kiến thức',
+                    icon: 'fa-circle-question',
+                    title: q.question,
+                    snippet: q.explanation,
+                    fullText: q.question + ' ' + q.options.join(' ') + ' ' + q.explanation,
+                    targetId: 'trac-nghiem',
+                    quizIndex: qIdx,
+                    actionType: 'quiz'
+                });
+            });
+
+            searchIndex = items;
+        }
+
+        function highlightMatchText(text, rawQuery) {
+            if (!rawQuery.trim()) return text;
+            const escaped = rawQuery.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const regex = new RegExp(`(${escaped})`, 'gi');
+            return text.replace(regex, '<mark class="bg-tealmed-200/80 text-medical-950 font-bold px-0.5 rounded">$1</mark>');
+        }
+
+        function openSmartSearch() {
+            const modal = document.getElementById('smart-search-modal');
+            const input = document.getElementById('smart-search-input');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            setTimeout(() => {
+                input.focus();
+                input.select();
+            }, 30);
+            handleSmartSearch(input.value);
+        }
+
+        function closeSmartSearch() {
+            const modal = document.getElementById('smart-search-modal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function clearSmartSearch() {
+            const input = document.getElementById('smart-search-input');
+            input.value = '';
+            input.focus();
+            handleSmartSearch('');
+        }
+
+        function setSearchKeyword(kw) {
+            const input = document.getElementById('smart-search-input');
+            input.value = kw;
+            input.focus();
+            handleSmartSearch(kw);
+        }
+
+        function handleSmartSearch(query) {
+            const clearBtn = document.getElementById('clear-search-btn');
+            const statsEl = document.getElementById('search-stats');
+            clearBtn.classList.toggle('hidden', !query.trim());
+
+            const normQuery = normalizeVietnamese(query);
+
+            if (!normQuery) {
+                // Mặc định hiển thị mục lục tổng quan các chương
+                currentFilteredResults = searchIndex.filter(item => item.type === 'chapter');
+                statsEl.innerText = `Mục lục nhanh (${currentFilteredResults.length} chương)`;
+            } else {
+                const tokens = normQuery.split(/\s+/).filter(Boolean);
+                const scored = [];
+
+                searchIndex.forEach(item => {
+                    const normTitle = normalizeVietnamese(item.title);
+                    const normFull = normalizeVietnamese(item.fullText);
+
+                    // Kiểm tra mọi từ khóa đều xuất hiện
+                    const matchesAll = tokens.every(t => normFull.includes(t));
+                    if (!matchesAll) return;
+
+                    let score = 0;
+                    if (normTitle.includes(normQuery)) score += 50;
+                    tokens.forEach(t => {
+                        if (normTitle.includes(t)) score += 20;
+                        if (normFull.includes(t)) score += 5;
+                    });
+                    if (item.type === 'chapter') score += 8;
+                    if (item.type === 'process') score += 6;
+
+                    scored.push({ ...item, score });
+                });
+
+                scored.sort((a, b) => b.score - a.score);
+                currentFilteredResults = scored;
+                statsEl.innerText = `Tìm thấy ${currentFilteredResults.length} kết quả phù hợp`;
+            }
+
+            activeSearchIndex = 0;
+            renderSmartSearchResults(query);
+        }
+
+        function renderSmartSearchResults(rawQuery) {
+            const listEl = document.getElementById('smart-search-results');
+
+            if (currentFilteredResults.length === 0) {
+                listEl.innerHTML = `
+                    <div class="py-12 px-4 text-center space-y-2">
+                        <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto text-xl">
+                            <i class="fa-solid fa-file-circle-question"></i>
+                        </div>
+                        <p class="text-sm font-bold text-slate-700">Không tìm thấy nội dung khớp với "${rawQuery}"</p>
+                        <p class="text-xs text-slate-500">Thử tìm với từ khóa ngắn hơn như: <span class="font-semibold text-tealmed-600">VLP, Novavax, Matrix-M, E. coli, MHC</span></p>
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = currentFilteredResults.slice(0, 15).map((item, idx) => {
+                const isSelected = idx === activeSearchIndex;
+                return `
+                    <button type="button" 
+                        onclick="executeSearchResult(${idx})"
+                        onmouseenter="activeSearchIndex = ${idx}; updateActiveResultStyle()"
+                        id="search-res-item-${idx}"
+                        class="w-full text-left p-3.5 rounded-xl transition flex items-start gap-3.5 group ${isSelected ? 'bg-teal-50/90 border border-tealmed-300' : 'hover:bg-slate-50 border border-transparent'}"
+                    >
+                        <div class="w-9 h-9 rounded-lg ${isSelected ? 'bg-tealmed-600 text-white' : 'bg-slate-100 text-medical-700'} flex items-center justify-center shrink-0 mt-0.5 transition">
+                            <i class="fa-solid ${item.icon} text-sm"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between gap-2 mb-0.5">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-tealmed-700 truncate">${item.badge}</span>
+                                <span class="text-[10px] font-semibold text-slate-400 shrink-0 flex items-center gap-1">
+                                    Đi tới <i class="fa-solid fa-arrow-turn-down fa-rotate-90 text-[9px]"></i>
+                                </span>
+                            </div>
+                            <div class="text-xs sm:text-sm font-bold text-slate-900 truncate">${highlightMatchText(item.title, rawQuery)}</div>
+                            <p class="text-[11px] text-slate-500 line-clamp-2 mt-0.5 leading-relaxed">${highlightMatchText(item.snippet, rawQuery)}</p>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function updateActiveResultStyle() {
+            const maxVisible = Math.min(currentFilteredResults.length, 15);
+            for (let i = 0; i < maxVisible; i++) {
+                const el = document.getElementById(`search-res-item-${i}`);
+                if (!el) continue;
+                if (i === activeSearchIndex) {
+                    el.classList.add('bg-teal-50/90', 'border-tealmed-300');
+                    el.classList.remove('border-transparent');
+                } else {
+                    el.classList.remove('bg-teal-50/90', 'border-tealmed-300');
+                    el.classList.add('border-transparent');
+                }
+            }
+        }
+
+        function executeSearchResult(idx) {
+            const item = currentFilteredResults[idx];
+            if (!item) return;
+
+            closeSmartSearch();
+
+            if (item.actionType === 'process' && item.stepNumber) {
+                selectProcessStep(item.stepNumber);
+            } else if (item.actionType === 'quiz' && typeof item.quizIndex === 'number') {
+                currentQuizIdx = item.quizIndex;
+                renderQuizCard();
+            }
+
+            const targetEl = document.getElementById(item.targetId);
+            if (targetEl) {
+                const headerOffset = 92;
+                const elementPosition = targetEl.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: "smooth"
+                });
+
+                targetEl.classList.remove('search-target-highlight');
+                void targetEl.offsetWidth;
+                targetEl.classList.add('search-target-highlight');
+                setTimeout(() => {
+                    targetEl.classList.remove('search-target-highlight');
+                }, 2200);
+            }
+        }
+
+        // Phím tắt toàn cục: Ctrl+K / Cmd+K mở tìm kiếm, ESC đóng, mũi tên điều hướng
+        document.addEventListener('keydown', function(e) {
+            const modal = document.getElementById('smart-search-modal');
+            const isOpen = !modal.classList.contains('hidden');
+
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+                e.preventDefault();
+                if (isOpen) closeSmartSearch();
+                else openSmartSearch();
+                return;
+            }
+
+            if (!isOpen) return;
+
+            const maxVisible = Math.min(currentFilteredResults.length, 15);
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                closeSmartSearch();
+            } else if (e.key === 'ArrowDown' && maxVisible > 0) {
+                e.preventDefault();
+                activeSearchIndex = (activeSearchIndex + 1) % maxVisible;
+                updateActiveResultStyle();
+                document.getElementById(`search-res-item-${activeSearchIndex}`)?.scrollIntoView({ block: 'nearest' });
+            } else if (e.key === 'ArrowUp' && maxVisible > 0) {
+                e.preventDefault();
+                activeSearchIndex = (activeSearchIndex - 1 + maxVisible) % maxVisible;
+                updateActiveResultStyle();
+                document.getElementById(`search-res-item-${activeSearchIndex}`)?.scrollIntoView({ block: 'nearest' });
+            } else if (e.key === 'Enter' && maxVisible > 0) {
+                e.preventDefault();
+                executeSearchResult(activeSearchIndex);
+            }
+        });
+
+
+        // =========================================================================
+        // HỌC TẬP TƯƠNG TÁC: các sơ đồ khái niệm, không mô phỏng tỷ lệ hay động học thực
+        // =========================================================================
+        const geneVisuals = [
+            `<svg viewBox="0 0 320 150" class="w-full max-w-sm" role="img" aria-label="Đoạn DNA với vùng gen đích được xác định"><path d="M25 45 C75 5 95 85 145 45 S215 5 265 45" fill="none" stroke="#0d9488" stroke-width="5"/><path d="M25 95 C75 135 95 55 145 95 S215 135 265 95" fill="none" stroke="#0284c7" stroke-width="5"/><rect x="112" y="57" width="92" height="27" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="158" y="75" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">Gen đích</text></svg>`,
+            `<svg viewBox="0 0 320 150" class="w-full max-w-sm" role="img" aria-label="Sơ đồ vector biểu hiện dạng vòng có promoter, gen và tín hiệu kết thúc"><circle cx="150" cy="75" r="49" fill="none" stroke="#0284c7" stroke-width="12" stroke-dasharray="78 18 90 18 70 34" transform="rotate(-90 150 75)"/><path d="M150 26 L150 8" stroke="#0f766e" stroke-width="3"/><text x="150" y="8" text-anchor="middle" font-size="10" fill="#0f766e">Vector</text><rect x="205" y="35" width="95" height="22" rx="5" fill="#ccfbf1" stroke="#0d9488"/><text x="252" y="50" text-anchor="middle" font-size="10" fill="#115e59">Promoter</text><rect x="205" y="65" width="95" height="22" rx="5" fill="#fef3c7" stroke="#d97706"/><text x="252" y="80" text-anchor="middle" font-size="10" fill="#92400e">Gen mã hóa</text><rect x="205" y="95" width="95" height="22" rx="5" fill="#dbeafe" stroke="#2563eb"/><text x="252" y="110" text-anchor="middle" font-size="10" fill="#1e40af">Terminator</text></svg>`,
+            `<svg viewBox="0 0 320 150" class="w-full max-w-sm" role="img" aria-label="Vector được đưa vào tế bào chủ, sơ đồ không theo tỷ lệ"><ellipse cx="145" cy="76" rx="92" ry="55" fill="#d1fae5" stroke="#0f766e" stroke-width="3"/><path d="M120 70 C95 48 160 42 170 70 C180 98 112 103 120 70Z" fill="none" stroke="#0284c7" stroke-width="4"/><text x="145" y="143" text-anchor="middle" font-size="11" fill="#0f766e">Tế bào chủ (minh họa)</text><path d="M215 30 L184 53" stroke="#d97706" stroke-width="2"/><text x="220" y="25" font-size="10" fill="#92400e">Vector</text></svg>`,
+            `<svg viewBox="0 0 320 150" class="w-full max-w-sm" role="img" aria-label="Protein kháng nguyên được thu hồi và tinh chế"><g fill="#0d9488"><circle cx="65" cy="48" r="7"/><circle cx="83" cy="65" r="7"/><circle cx="58" cy="83" r="7"/><circle cx="95" cy="91" r="7"/><circle cx="77" cy="110" r="7"/></g><path d="M120 75 H175 M165 65 L175 75 L165 85" fill="none" stroke="#64748b" stroke-width="3"/><path d="M220 35 H270 L263 115 Q245 130 227 115Z" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/><path d="M226 83 H264" stroke="#0d9488" stroke-width="4"/><text x="245" y="25" text-anchor="middle" font-size="10" fill="#1e40af">Thu hồi / tinh chế</text><text x="77" y="137" text-anchor="middle" font-size="10" fill="#0f766e">Protein</text></svg>`
+        ];
+        const immuneVisuals = [
+            `<svg viewBox="0 0 320 160" class="w-full max-w-sm" role="img" aria-label="Tế bào tua thu nhận các hạt kháng nguyên protein"><circle cx="145" cy="75" r="43" fill="#0f766e" stroke="#5eead4" stroke-width="3"/><path d="M110 48 Q90 25 75 42 M181 45 Q205 25 218 44 M188 100 Q218 119 222 135 M101 104 Q75 120 70 137" fill="none" stroke="#5eead4" stroke-width="5" stroke-linecap="round"/><g fill="#fbbf24"><circle cx="35" cy="40" r="6"/><circle cx="55" cy="72" r="5"/><circle cx="34" cy="111" r="6"/></g><path d="M63 77 L91 77" stroke="#fbbf24" stroke-width="3" stroke-dasharray="4 4"/><text x="145" y="153" text-anchor="middle" font-size="11" fill="#ccfbf1">Tế bào tua tiếp nhận protein</text></svg>`,
+            `<svg viewBox="0 0 320 160" class="w-full max-w-sm" role="img" aria-label="Phức hợp peptide MHC lớp hai trên tế bào trình diện tương tác với tế bào T CD4"><circle cx="95" cy="78" r="43" fill="#0f766e" stroke="#5eead4" stroke-width="3"/><rect x="128" y="57" width="30" height="12" rx="3" fill="#fbbf24"/><path d="M158 63 H207" stroke="#5eead4" stroke-width="3"/><circle cx="244" cy="78" r="31" fill="#1d4ed8" stroke="#93c5fd" stroke-width="3"/><text x="95" y="137" text-anchor="middle" font-size="10" fill="#ccfbf1">APC + MHC II</text><text x="244" y="124" text-anchor="middle" font-size="10" fill="#dbeafe">T CD4+</text><text x="174" y="48" text-anchor="middle" font-size="9" fill="#fde68a">Peptide</text></svg>`,
+            `<svg viewBox="0 0 360 190" class="w-full max-w-sm" role="img" aria-label="Tế bào B dùng BCR thu nhận kháng nguyên, trình diện peptide trên MHC II để Tfh nhận diện và hỗ trợ"><circle cx="78" cy="88" r="43" fill="#0f766e" stroke="#5eead4" stroke-width="3"/><circle cx="282" cy="88" r="39" fill="#1d4ed8" stroke="#93c5fd" stroke-width="3"/><path d="M112 57 L124 46 L132 57 M124 46 L124 35" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/><circle cx="124" cy="29" r="6" fill="#fbbf24"/><text x="78" y="145" text-anchor="middle" font-size="11" fill="#ccfbf1">Tế bào B</text><text x="282" y="139" text-anchor="middle" font-size="11" fill="#dbeafe">Tfh</text><path d="M120 88 H153 M145 81 L153 88 L145 95" fill="none" stroke="#fbbf24" stroke-width="2.5"/><path d="M207 88 H240 M232 81 L240 88 L232 95" fill="none" stroke="#5eead4" stroke-width="2.5"/><rect x="151" y="67" width="58" height="42" rx="7" fill="#334155" stroke="#94a3b8"/><text x="180" y="82" text-anchor="middle" font-size="8" fill="#fde68a">peptide–</text><text x="180" y="93" text-anchor="middle" font-size="8" fill="#fde68a">MHC II</text><text x="180" y="122" text-anchor="middle" font-size="8" fill="#cbd5e1">TCR nhận diện</text><text x="180" y="162" text-anchor="middle" font-size="9" fill="#ccfbf1">CD40L–CD40 + cytokine</text><text x="78" y="176" text-anchor="middle" font-size="8" fill="#fcd34d">BCR bắt kháng nguyên</text></svg>`,
+            `<svg viewBox="0 0 320 160" class="w-full max-w-sm" role="img" aria-label="Tương bào tiết kháng thể và tế bào B nhớ"><circle cx="82" cy="78" r="31" fill="#0f766e" stroke="#5eead4" stroke-width="3"/><g stroke="#fbbf24" stroke-width="4" fill="none" stroke-linecap="round"><path d="M150 48 L150 67 M150 67 L137 82 M150 67 L163 82 M193 35 L193 54 M193 54 L180 69 M193 54 L206 69 M235 49 L235 68 M235 68 L222 83 M235 68 L248 83"/></g><circle cx="260" cy="112" r="17" fill="#1d4ed8" stroke="#93c5fd" stroke-width="3"/><text x="82" y="126" text-anchor="middle" font-size="10" fill="#ccfbf1">Tương bào</text><text x="250" y="143" text-anchor="middle" font-size="10" fill="#dbeafe">B nhớ</text><text x="192" y="20" text-anchor="middle" font-size="9" fill="#fde68a">Kháng thể</text></svg>`
+        ];
+        function filterTimeline(era) {
+            document.querySelectorAll('#lich-su [data-era]').forEach(item => { item.classList.toggle('hidden', era !== 'all' && item.dataset.era !== era); });
+            document.querySelectorAll('.timeline-filter').forEach(btn => {
+                const active = btn.getAttribute('onclick').includes(`'${era}'`);
+                btn.setAttribute('aria-pressed', String(active));
+                btn.className = `timeline-filter px-3 py-2 rounded-full text-xs font-bold ${active ? 'bg-tealmed-600 text-white' : 'bg-white border border-slate-200 text-slate-600'}`;
+            });
+        }
+
+        const geneSimulation = [
+            {title:'Xác định trình tự gen mã hóa kháng nguyên',desc:'Nhà nghiên cứu xác định trình tự DNA mã hóa kháng nguyên cần tạo ra. Trình tự có thể được phân lập từ nguồn phù hợp hoặc thiết kế và tổng hợp nhân tạo dựa trên thông tin trình tự đã biết.',note:'Gen mã hóa kháng nguyên là thông tin di truyền; bản thân đoạn DNA không phải protein kháng nguyên.'},
+            {title:'Lắp ráp cấu trúc DNA tái tổ hợp / vector biểu hiện',desc:'Trình tự gen được đặt trong một cấu trúc biểu hiện có các yếu tố điều hòa phù hợp, chẳng hạn promoter và tín hiệu kết thúc phiên mã. Plasmid là một loại vector thường gặp, nhưng không phải hệ biểu hiện nào cũng dùng cùng một vector.',note:'Promoter phải tương thích với hệ chủ. Ví dụ, promoter T7 cần hệ có RNA polymerase T7; AOX1 được dùng trong một số hệ nấm men Komagataella phaffii (Pichia pastoris).'},
+            {title:'Đưa cấu trúc di truyền vào tế bào chủ',desc:'Vector hoặc vật liệu di truyền được đưa vào hệ chủ thích hợp. Với vi khuẩn và một số nấm men thường dùng thuật ngữ biến nạp (transformation); với tế bào động vật có vú như CHO thường dùng chuyển nhiễm (transfection).',note:'Loại tế bào chủ, phương pháp đưa gen và cách chọn dòng phụ thuộc sản phẩm; không có một thao tác duy nhất áp dụng cho mọi vaccine.'},
+            {title:'Biểu hiện, thu hồi và tinh chế kháng nguyên',desc:'Tế bào chủ biểu hiện protein theo cấu trúc di truyền đã đưa vào. Protein sau đó được thu hồi và tinh chế; cần đánh giá định danh, cấu trúc, hoạt tính/đặc tính phù hợp, tạp chất tồn dư và độ ổn định.',note:'Có protein biểu hiện được không đồng nghĩa protein đã đạt chất lượng vaccine. Khâu tinh chế, kiểm định và phối chế là các công đoạn thiết yếu.'}
+        ];
+        const immuneSimulation = [
+            {title:'Tế bào trình diện kháng nguyên tiếp nhận protein',desc:'Tế bào trình diện kháng nguyên chuyên nghiệp, đặc biệt là tế bào tua, có thể thu nhận protein ngoại sinh, xử lý thành các peptide và chuẩn bị trình diện cho tế bào T.',note:'Đây là sơ đồ khái quát. Đại thực bào và tế bào B cũng có thể trình diện kháng nguyên trong những bối cảnh phù hợp.'},
+            {title:'Tế bào tua trình diện peptide qua MHC II và hoạt hóa T CD4+',desc:'Sau khi thu nhận và xử lý protein ngoại sinh, tế bào tua có thể đưa peptide lên MHC lớp II. Tế bào T CD4+ phù hợp nhận diện phức hợp peptide–MHC II qua TCR; cùng với tín hiệu đồng kích thích và cytokine, tế bào T được hoạt hóa và một phần có thể biệt hóa theo hướng T hỗ trợ nang (Tfh).',note:'Đây là lược đồ khái quát: sự biệt hóa Tfh diễn ra qua nhiều tín hiệu và tương tác trong cơ quan lympho, không phải chỉ nhờ riêng MHC II.'},
+            {title:'BCR nhận diện kháng nguyên; Tfh cung cấp tín hiệu hỗ trợ',desc:'Tế bào B trước hết dùng thụ thể BCR nhận diện kháng nguyên nguyên vẹn, rồi thu nhận và xử lý kháng nguyên. Tế bào B trình diện peptide liên quan trên MHC II; Tfh nhận diện phức hợp này bằng TCR và hỗ trợ tế bào B qua tương tác CD40L–CD40 cùng cytokine. Hai tế bào cần nhận diện các thành phần liên kết của cùng kháng nguyên (linked recognition), nhưng không nhất thiết nhận diện cùng một epitope.',note:'Tfh không thay BCR nhận diện kháng nguyên nguyên vẹn. BCR nhận diện kháng nguyên; TCR của Tfh nhận diện peptide–MHC II trên tế bào B.'},
+            {title:'Tế bào B tăng sinh và biệt hóa',desc:'Sau khi được hoạt hóa, tế bào B có thể tạo plasmablast/tương bào tiết kháng thể hoặc tế bào B nhớ. Trong đáp ứng phụ thuộc T và phản ứng trung tâm mầm, một số tế bào B còn trải qua chuyển lớp kháng thể và trưởng thành ái lực. Một phần kháng thể có thể trung hòa tác nhân gây bệnh; không phải mọi kháng thể đều có chức năng trung hòa.',note:'Các nhánh biệt hóa và mức độ hình thành trí nhớ phụ thuộc kháng nguyên, tá dược và bối cảnh miễn dịch; sơ đồ không hàm ý mọi tế bào B đều đi qua cùng một lộ trình.'}
+        ];
+        let geneStep = 0, immuneStep = 0;
+        function setSimulationStep(kind, index) {
+            const data = kind === 'gene' ? geneSimulation : immuneSimulation;
+            const max = data.length - 1;
+            const next = Math.max(0, Math.min(max, index));
+            if (kind === 'gene') geneStep = next; else immuneStep = next;
+            const prefix = kind === 'gene' ? 'gene-sim' : 'immune-sim';
+            const panel = document.getElementById(prefix + '-panel');
+            panel.classList.add('is-changing');
+            window.setTimeout(() => {
+                const item = data[next];
+                document.getElementById(prefix + '-kicker').textContent = `Giai đoạn ${next + 1} / ${data.length}`;
+                document.getElementById(prefix + '-title').textContent = item.title;
+                document.getElementById(prefix + '-desc').textContent = item.desc;
+                document.getElementById(prefix + '-note').textContent = item.note;
+                document.getElementById(prefix + '-visual').innerHTML = kind === 'gene' ? geneVisuals[next] : immuneVisuals[next];
+                document.getElementById(prefix + '-count').textContent = `Giai đoạn ${next + 1}/${data.length}`;
+                document.getElementById(prefix + '-prev').disabled = next === 0;
+                document.getElementById(prefix + '-next').disabled = next === max;
+                document.querySelectorAll(`[data-sim="${kind}"]`).forEach((btn, i) => {
+                    if (i === next) btn.setAttribute('aria-current','step'); else btn.removeAttribute('aria-current');
+                });
+                panel.classList.remove('is-changing');
+            }, 110);
+        }
+        function stepGeneSimulation(delta) { setSimulationStep('gene', geneStep + delta); }
+        function stepImmuneSimulation(delta) { setSimulationStep('immune', immuneStep + delta); }
+        document.querySelectorAll('.learning-step').forEach(btn => btn.addEventListener('click', () => setSimulationStep(btn.dataset.sim, Number(btn.dataset.step))));
+
+        const glossaryTerms = [
+            ['Adjuvant (Tá dược)','Thành phần được phối hợp trong một số vaccine nhằm tăng cường hoặc định hướng đáp ứng miễn dịch. Loại và lượng tá dược phụ thuộc công thức từng vaccine.'],
+            ['Antigen (Kháng nguyên)','Phân tử hoặc cấu trúc được hệ miễn dịch nhận diện; trong vaccine protein, kháng nguyên thường là protein hoặc một phần protein của tác nhân gây bệnh.'],
+            ['CHO','Dòng tế bào buồng trứng chuột hamster Trung Quốc, được dùng trong sản xuất một số protein tái tổ hợp. Kiểu biến đổi sau dịch mã không mặc nhiên giống hoàn toàn tế bào người.'],
+            ['Expression vector (Vector biểu hiện)','Phân tử hoặc hệ mang trình tự di truyền cùng các yếu tố điều hòa cần thiết để biểu hiện gen trong một hệ chủ cụ thể.'],
+            ['MHC I','Phân tử trình diện peptide chủ yếu có nguồn gốc nội sinh cho tế bào T CD8+. Một số tế bào chuyên biệt có thể trình diện chéo peptide ngoại sinh qua MHC I.'],
+            ['MHC II','Phân tử trình diện peptide thường có nguồn gốc ngoại sinh cho tế bào T CD4+, đặc biệt trên các tế bào trình diện kháng nguyên chuyên nghiệp.'],
+            ['Plasmid','Phân tử DNA thường dạng vòng, tồn tại độc lập với nhiễm sắc thể ở nhiều vi khuẩn; plasmid được cải biến có thể dùng làm vector trong công nghệ DNA tái tổ hợp.'],
+            ['Promoter (Vùng khởi động)','Trình tự DNA giúp khởi đầu và điều hòa phiên mã. Promoter phải tương thích với bộ máy phiên mã của hệ biểu hiện được chọn.'],
+            ['Recombinant DNA (DNA tái tổ hợp)','Phân tử DNA được tạo bằng cách kết hợp các trình tự DNA theo thiết kế; được dùng trong nghiên cứu và sản xuất sinh học.'],
+            ['Sf9','Dòng tế bào côn trùng có nguồn gốc từ Spodoptera frugiperda, thường được dùng trong hệ vector baculovirus để biểu hiện protein tái tổ hợp.'],
+            ['Tfh','Tế bào T hỗ trợ nang (follicular helper T cell), hỗ trợ tế bào B trong đáp ứng trung tâm mầm, chuyển lớp kháng thể và trưởng thành ái lực.'],
+            ['VLP (Virus-like particle)','Hạt giống virus về cấu trúc nhờ protein vỏ tự lắp ráp nhưng không chứa bộ gen virus hoàn chỉnh; VLP không tự nhân lên như virus có khả năng nhân bản.'],
+            ['Transformation / Transfection','Transformation thường chỉ việc đưa DNA vào vi khuẩn hoặc một số nấm men; transfection thường dùng cho việc đưa acid nucleic vào tế bào nhân thực. Cách dùng thuật ngữ tùy hệ và kỹ thuật.']
+        ];
+        function renderGlossary(filter='') {
+            const list = document.getElementById('glossary-list');
+            if (!list) return;
+            const q = normalizeVietnamese(filter.trim());
+            const matches = glossaryTerms.filter(([term, desc]) => normalizeVietnamese(term + ' ' + desc).includes(q));
+            list.innerHTML = matches.map(([term, desc]) => `<article class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm"><h3 class="font-black text-sm text-slate-900 mb-2">${term}</h3><p class="text-xs text-slate-600 leading-relaxed">${desc}</p></article>`).join('');
+            document.getElementById('glossary-empty').classList.toggle('hidden', matches.length > 0);
+        }
+        function filterGlossary(value) { renderGlossary(value); }
+        renderGlossary();
+
+        const platformDetails = {
+            protein: ['Kháng nguyên đưa vào','Protein được tạo trong hệ biểu hiện bên ngoài cơ thể, sau đó thu hồi và tinh chế trước khi phối chế.','Thường kích hoạt đáp ứng kháng thể và CD4+; trình diện chéo có thể xảy ra nhưng không mặc định.','Ví dụ: vaccine viêm gan B tái tổ hợp, Shingrix.'],
+            vlp: ['Hạt protein tự lắp ráp','Các protein cấu trúc tự lắp ráp thành hạt giống virus nhưng không mang bộ gen virus hoàn chỉnh.','Cấu trúc lặp lại có thể hỗ trợ nhận diện miễn dịch; đáp ứng phụ thuộc loại VLP và công thức.','Ví dụ: vaccine HPV dựa trên protein L1 tạo VLP.'],
+            vector: ['Gen được vận chuyển bởi vector virus','Vector mang trình tự mã hóa kháng nguyên vào tế bào để tế bào biểu hiện kháng nguyên. Một số vector có khả năng nhân lên hạn chế hoặc không nhân lên tùy thiết kế.','Có thể kích hoạt đáp ứng tế bào và kháng thể; miễn dịch sẵn có với vector có thể ảnh hưởng đáp ứng.','Ví dụ: một số vaccine Ebola và COVID-19 dùng vector virus.'],
+            mrna: ['mRNA làm khuôn tổng hợp protein','mRNA được đưa vào tế bào, ribosome dịch mã thành protein kháng nguyên; mRNA không cần tích hợp vào DNA nhân tế bào để thực hiện chức năng.','Protein tạo trong tế bào có thể đi vào con đường trình diện MHC I; đáp ứng tổng thể phụ thuộc công thức và cơ địa.','Ví dụ: một số vaccine COVID-19 mRNA.'],
+            dna: ['DNA mang chỉ dẫn di truyền','DNA plasmid mang gen mã hóa kháng nguyên được đưa vào tế bào; tế bào phiên mã thành mRNA rồi dịch mã thành protein.','Có thể tạo đáp ứng kháng thể và tế bào T; hiệu quả phụ thuộc cách đưa DNA vào tế bào và công thức.','Ví dụ: một số vaccine DNA đã được cấp phép ở một số quốc gia; tình trạng cấp phép tùy thị trường.']
+        };
+        function renderPlatformExplorer(key) {
+            const d = platformDetails[key];
+            const labels = ['Cách hoạt động','Đặc điểm miễn dịch','Ví dụ / lưu ý'];
+            document.getElementById('platform-explorer-panel').innerHTML = d.map((value,i) => `<div class="rounded-xl border border-slate-200 bg-slate-50 p-4"><span class="text-[10px] font-black uppercase tracking-widest text-tealmed-700">${labels[i]}</span><p class="font-bold text-sm text-slate-900 mt-2 mb-2">${i===0?d[0]:labels[i]}</p><p class="text-xs text-slate-600 leading-relaxed">${i===0?d[1]:value}</p></div>`).join('');
+        }
+        renderPlatformExplorer('protein');
+
+        // Công cụ đọc
+        let readingFontLevel = 0;
+        function toggleReaderTools() {
+            const panel = document.getElementById('reader-tools-panel');
+            const btn = document.getElementById('reader-tools-toggle');
+            const opened = panel.classList.toggle('hidden') === false;
+            btn.setAttribute('aria-expanded', String(opened));
+        }
+        function changeReadingFont(delta) {
+            readingFontLevel = Math.max(-2, Math.min(3, readingFontLevel + delta));
+            document.querySelectorAll('main p, main li, main td').forEach(el => {
+                el.style.fontSize = readingFontLevel === 0 ? '' : `calc(var(--base-reading-size, 1em) + ${readingFontLevel * 0.08}em)`;
+            });
+        }
+        function toggleReadingMode() { document.body.classList.toggle('reading-mode'); }
+        function toggleDarkReading() { document.body.classList.toggle('dark-reading'); }
+
+
         const quizData = [
             {
                 question: "1. [Mức Dễ] Định nghĩa nào mô tả chính xác bản chất của công nghệ vaccine tái tổ hợp?",
@@ -881,16 +1572,16 @@
             {
                 question: "2. [Mức Dễ] Ưu điểm cốt lõi nhất của công nghệ vaccine tái tổ hợp là gì?",
                 options: [
-                    "A. Không cần nuôi cấy mầm bệnh, loại bỏ nguy cơ lây nhiễm.",
+                    "A. Có thể sản xuất kháng nguyên mà không cần nuôi cấy toàn bộ tác nhân gây bệnh ban đầu.",
                     "B. Giúp vắc-xin tự nhân bản liên tục trong máu người tiêm.",
                     "C. Làm cho vết tiêm hoàn toàn không gây cảm giác đau rát.",
                     "D. Có khả năng chữa khỏi lập tức các bệnh mạn tính di truyền."
                 ],
                 correct: 0,
-                explanation: "Ưu điểm cốt lõi của công nghệ này là hoàn toàn không cần nuôi cấy toàn bộ mầm bệnh, do đó loại bỏ nguy cơ nhiễm bệnh do vaccine và nhanh chóng sản xuất kháng nguyên tinh khiết."
+                explanation: "Với vaccine protein tái tổ hợp, nhà sản xuất có thể tạo kháng nguyên mà không cần nuôi cấy toàn bộ tác nhân gây bệnh. Điều này giảm nguy cơ liên quan đến việc xử lý mầm bệnh, nhưng không có nghĩa mọi rủi ro của quá trình sản xuất hay phản ứng sau tiêm đều biến mất."
             },
             {
-                question: "3. [Mức Dễ] Vaccine tái tổ hợp đầu tiên được sử dụng quy mô lớn trên toàn cầu là vắc-xin nào?",
+                question: "3. [Mức Dễ] Vaccine viêm gan B tái tổ hợp đầu tiên được FDA cấp phép tại Hoa Kỳ vào năm 1986 thuộc loại nào?",
                 options: [
                     "A. Vaccine phòng bệnh Sởi.",
                     "B. Vaccine phòng bệnh Dại.",
@@ -898,7 +1589,7 @@
                     "D. Vaccine phòng bệnh Lao."
                 ],
                 correct: 2,
-                explanation: "Vaccine Viêm gan B tái tổ hợp (biểu hiện trong tế bào nấm men Saccharomyces cerevisiae) là vaccine tái tổ hợp đầu tiên được sử dụng quy mô lớn trên toàn thế giới, thay thế vaccine huyết tương."
+                explanation: "Recombivax HB là vaccine viêm gan B tái tổ hợp được FDA cấp phép năm 1986. Công nghệ này sử dụng HBsAg được sản xuất trong tế bào chủ, điển hình là nấm men, thay vì thu nhận kháng nguyên từ huyết tương người."
             },
             {
                 question: "4. [Mức Dễ] Trong quy trình sản xuất, 'Vector biểu hiện' (Plasmid) đóng vai trò gì?",
@@ -912,7 +1603,7 @@
                 explanation: "Vector biểu hiện (thường là Plasmid DNA) đóng vai trò như 'xe chở' mang gen mã hóa kháng nguyên mục tiêu vào tế bào chủ để hướng dẫn tế bào tổng hợp protein."
             },
             {
-                question: "5. [Mức Vừa] Điều kiện bảo quản của vaccine tái tổ hợp Novavax (NVX-CoV2373) có ưu điểm gì?",
+                question: "5. [Mức Vừa] Theo hướng dẫn bảo quản của sản phẩm Novavax được nêu, vaccine cần được giữ ở điều kiện nào?",
                 options: [
                     "A. Cần đông sâu ở -80°C giống các vắc-xin thế hệ cũ.",
                     "B. Ổn định ở 2°C - 8°C, phù hợp chuỗi cung ứng chuẩn.",
@@ -920,43 +1611,43 @@
                     "D. Phải dùng ngay trong vòng 5 phút sau khi sản xuất."
                 ],
                 correct: 1,
-                explanation: "Vaccine protein tái tổ hợp Novavax có ưu điểm rất lớn là bảo quản ổn định ở nhiệt độ tủ lạnh thông thường 2°C đến 8°C, hoàn toàn tương thích với hệ thống chuỗi lạnh truyền thống."
+                explanation: "Đối với sản phẩm Novavax được nêu trong câu hỏi, điều kiện bảo quản theo nhãn sản phẩm là 2°C đến 8°C. Đây là thông tin riêng của sản phẩm và không nên suy rộng rằng mọi vaccine tái tổ hợp đều có cùng điều kiện bảo quản."
             },
             {
-                question: "6. [Mức Vừa] Hệ thống tế bào côn trùng (Baculovirus) thường được ứng dụng để sản xuất dòng vaccine nào?",
+                question: "6. [Mức Vừa] Hệ baculovirus – tế bào côn trùng được dùng để sản xuất kháng nguyên cho vaccine nào dưới đây?",
                 options: [
-                    "A. Vaccine phòng bệnh Uốn ván.",
-                    "B. Vaccine HPV và Novavax.",
-                    "C. Vaccine phòng bệnh Thủy đậu.",
-                    "D. Vaccine phòng Quai bị."
+                    "A. Gardasil 9.",
+                    "B. Novavax (NVX-CoV2373).",
+                    "C. Recombivax HB.",
+                    "D. Shingrix."
                 ],
                 correct: 1,
-                explanation: "Hệ thống tế bào côn trùng (baculovirus) thường được dùng để sản xuất các protein phức tạp hoặc hạt virus giả (VLP), điển hình như vắc-xin HPV và vắc-xin COVID-19 Novavax."
+                explanation: "Novavax sử dụng protein gai SARS-CoV-2 tái tổ hợp được tạo ra trong hệ baculovirus – tế bào côn trùng Sf9. Không phải mọi vaccine HPV đều dùng hệ côn trùng: Gardasil 9 dùng nấm men, còn Cervarix dùng hệ tế bào côn trùng."
             },
             {
-                question: "7. [Mức Vừa] Tại sao vi khuẩn E. coli ít được sử dụng trực tiếp để sản xuất vaccine protein hoàn chỉnh?",
+                question: "7. [Mức Vừa] Hạn chế quan trọng của E. coli khi sản xuất một số glycoprotein kháng nguyên của người là gì?",
                 options: [
-                    "A. Do vi khuẩn E. coli thiếu quá trình glycosyl hóa.",
-                    "B. Do E. coli phát triển quá chậm trong môi trường.",
-                    "C. Do E. coli làm phân hủy toàn bộ chuỗi ADN ngoại lai.",
-                    "D. Do E. coli không thể sống trong bình lên men."
+                    "A. Không thực hiện kiểu glycosyl hóa giống tế bào người.",
+                    "B. Không thể sinh trưởng trong môi trường nuôi cấy.",
+                    "C. Không thể tạo ra bất kỳ protein tái tổ hợp nào.",
+                    "D. Luôn làm biến mất gen được đưa vào."
                 ],
                 correct: 0,
-                explanation: "Vi khuẩn E. coli ít được dùng trực tiếp sản xuất vaccine thành phẩm vì thiếu quá trình biến đổi glycosyl hóa, dù nó rất mạnh trong sản xuất protein đơn giản hoặc làm vector."
+                explanation: "E. coli được sử dụng rộng rãi để tạo nhiều protein tái tổ hợp, nhưng không có hệ glycosyl hóa giống tế bào người. Vì vậy, nó không phù hợp với một số kháng nguyên cần kiểu glycosyl hóa đặc thù; ngoài ra còn phải xử lý thể vùi hoặc nội độc tố nếu có."
             },
             {
-                question: "8. [Mức Khó] Tại sao vaccine tái tổ hợp thường phải kết hợp với các tá dược mạnh như Matrix-M?",
+                question: "8. [Mức Khó] Vì sao một số vaccine protein tái tổ hợp cần phối hợp với tá dược như Matrix-M?",
                 options: [
-                    "A. Do protein tinh sạch có tính sinh miễn dịch yếu.",
+                    "A. Vì một số kháng nguyên protein khi dùng đơn độc chưa tạo đáp ứng đủ mạnh.",
                     "B. Do tá dược giúp làm giảm chi phí sản xuất xuống.",
                     "C. Do protein tái tổ hợp dễ bị vi khuẩn xâm nhập.",
                     "D. Do tá dược giúp vắc-xin tăng dung tích trong lọ."
                 ],
                 correct: 0,
-                explanation: "Do protein tái tổ hợp có độ tinh khiết rất cao nên tính sinh miễn dịch tương đối yếu, bắt buộc phải dùng tá dược mạnh (như Matrix-M) để tăng cường phản ứng miễn dịch."
+                explanation: "Một số kháng nguyên protein tinh sạch có thể tạo đáp ứng miễn dịch chưa đủ mạnh nếu dùng đơn độc, nên công thức vaccine có thể cần tá dược hoặc hệ trình diện kháng nguyên phù hợp. Tuy nhiên, không phải mọi vaccine tái tổ hợp đều bắt buộc dùng Matrix-M; lựa chọn tá dược phụ thuộc từng sản phẩm."
             },
             {
-                question: "9. [Mức Khó] Trong thử nghiệm lâm sàng giai đoạn III đối với chủng virus ban đầu, vaccine Novavax đạt hiệu quả bao nhiêu?",
+                question: "9. [Mức Khó] Trong thử nghiệm PREVENT-19 năm 2021, hiệu lực ước tính của Novavax đối với COVID-19 có triệu chứng là khoảng bao nhiêu?",
                 options: [
                     "A. Đạt hiệu quả khoảng 50%.",
                     "B. Đạt hiệu quả khoảng 70%.",
@@ -964,29 +1655,29 @@
                     "D. Đạt hiệu quả tuyệt đối 100%."
                 ],
                 correct: 2,
-                explanation: "Vaccine tái tổ hợp Novavax (NVX-CoV2373) đạt hiệu quả trong thử nghiệm lâm sàng giai đoạn III đối với chủng virus ban đầu đạt khoảng 90%."
+                explanation: "Trong thử nghiệm PREVENT-19 năm 2021 tại Hoa Kỳ và Mexico, hiệu lực ước tính đối với COVID-19 có triệu chứng trong bối cảnh biến thể khi đó là khoảng 90,4%. Đây là kết quả của một thử nghiệm, không phải hiệu lực cố định cho mọi biến thể hoặc mọi thời điểm."
             },
             {
                 question: "10. [Mức Khó] Công nghệ Hạt virus giả (Virus-Like Particles - VLP) trong vaccine HPV có đặc tính sinh học gì?",
                 options: [
                     "A. Chứa bộ gen virus sống nhưng đã giảm độc lực.",
-                    "B. Mô phỏng vỏ virus rỗng ruột không chứa nhân ADN.",
+                    "B. Mô phỏng cấu trúc HPV nhưng không chứa bộ gen HPV.",
                     "C. Là vi khuẩn E. coli được nhuộm màu sinh học.",
                     "D. Chứa mảnh ADN tái tổ hợp của virus cúm mùa."
                 ],
                 correct: 1,
-                explanation: "Công nghệ VLP tạo ra các vỏ protein tự ngưng kết mô phỏng chính xác hình thái 3D của virus thật nhưng hoàn toàn 'rỗng ruột' (không chứa vật liệu di truyền ADN/RNA)."
+                explanation: "Trong vaccine HPV, protein L1 tự lắp ráp thành hạt mô phỏng cấu trúc HPV nhưng không chứa bộ gen HPV, nên không thể nhân lên như virus hoàn chỉnh."
             },
             {
-                question: "11. [Mức Khó] Việc chuyển từ vắc-xin huyết tương sang vắc-xin Viêm gan B tái tổ hợp đã giải quyết triệt để vấn đề gì?",
+                question: "11. [Mức Khó] Một lợi ích quan trọng của việc chuyển từ vaccine viêm gan B nguồn huyết tương sang vaccine tái tổ hợp là gì?",
                 options: [
-                    "A. Giải quyết triệt để an toàn nguồn nguyên liệu.",
+                    "A. Tránh phải thu nhận kháng nguyên từ huyết tương người.",
                     "B. Giúp giảm thời gian tiêm vắc-xin xuống còn 1 giây.",
                     "C. Thay thế hoàn toàn nhu cầu sử dụng kim tiêm.",
                     "D. Loại bỏ hoàn toàn yêu cầu bảo quản lạnh."
                 ],
                 correct: 0,
-                explanation: "Vaccine Viêm gan B tái tổ hợp thay thế vắc-xin huyết tương trước đây, giải quyết triệt để vấn đề an toàn nguồn nguyên liệu."
+                explanation: "Vaccine viêm gan B tái tổ hợp sử dụng HBsAg được sản xuất trong tế bào chủ, không cần thu nhận kháng nguyên từ huyết tương người. Điều này giúp thay đổi nguồn nguyên liệu và tránh các rủi ro liên quan đến việc sử dụng huyết tương, nhưng không đồng nghĩa vaccine không còn bất kỳ nguy cơ an toàn nào."
             },
             {
                 question: "12. [Mức Khó] Ngoài COVID-19 và HPV, công nghệ tái tổ hợp đang được ứng dụng phát triển vaccine sốt rét nào?",
@@ -1008,18 +1699,18 @@
                     "D. Chi phí vận chuyển đông sâu -80°C quá lớn."
                 ],
                 correct: 0,
-                explanation: "Quá trình biểu hiện và tinh chế protein phức tạp, chi phí sản xuất và chu kỳ phát triển có thể cao hơn trong một số trường hợp nhất định."
+                explanation: "Quá trình biểu hiện, thu hồi và tinh chế protein có thể phức tạp; chi phí và thời gian phát triển thay đổi theo kháng nguyên, hệ tế bào chủ, quy mô và yêu cầu kiểm soát chất lượng."
             },
             {
-                question: "14. [Mức Khó] Hệ thống biểu hiện Nấm men (Saccharomyces cerevisiae) có ưu điểm nổi bật nào trong sản xuất?",
+                question: "14. [Mức Khó] Hệ thống biểu hiện nấm men (Saccharomyces cerevisiae) có ưu điểm nổi bật nào trong sản xuất?",
                 options: [
-                    "A. Là tế bào đơn bào dễ nuôi cấy và tạo PTM đơn giản.",
+                    "A. Là tế bào đơn bào dễ nuôi cấy và có thể thực hiện một số biến đổi sau dịch mã.",
                     "B. Có khả năng di chuyển linh hoạt như tế bào động vật.",
                     "C. Không cần cung cấp chất dinh dưỡng khi lên men.",
                     "D. Tự động tiêu diệt mọi loại vi khuẩn xâm nhập."
                 ],
                 correct: 0,
-                explanation: "Nấm men S. cerevisiae là hệ thống biểu hiện sinh học phổ biến, là nền tảng cho vaccine viêm gan B đầu tiên trên toàn cầu."
+                explanation: "S. cerevisiae là tế bào đơn bào dễ nuôi cấy và đã được dùng để sản xuất HBsAg cho vaccine viêm gan B tái tổ hợp. Nấm men có thể thực hiện một số biến đổi sau dịch mã, nhưng kiểu glycosyl hóa không hoàn toàn giống tế bào người."
             },
             {
                 question: "15. [Mức Khó] Tại sao vaccine tái tổ hợp lại được đánh giá là con đường khả thi cho các mầm bệnh khó nuôi cấy?",
@@ -1036,6 +1727,9 @@
 
         let currentQuizIdx = 0;
         let userScore = 0;
+        let wrongQuestionIndexes = [];
+        let quizReviewMode = false;
+        let reviewQueue = [];
 
         function renderQuizCard() {
             const container = document.getElementById('quiz-main-box');
@@ -1058,7 +1752,7 @@
 
                         <div class="space-y-3">
                             ${q.options.map((opt, idx) => `
-                                <button onclick="handleAnswerSelection(${idx})" class="w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-tealmed-500 hover:bg-teal-50/50 transition font-medium text-slate-700 text-xs sm:text-sm flex items-center justify-between group">
+                                <button type="button" onclick="handleAnswerSelection(${idx})" class="w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-tealmed-500 hover:bg-teal-50/50 transition font-medium text-slate-700 text-xs sm:text-sm flex items-center justify-between group">
                                     <span>${opt}</span>
                                     <i class="fa-regular fa-circle text-slate-300 group-hover:text-tealmed-500"></i>
                                 </button>
@@ -1083,6 +1777,7 @@
                     rankColor = "text-rose-600";
                 }
 
+                try { localStorage.setItem('recombiotech-last-score', JSON.stringify({score:userScore,total:quizData.length,date:new Date().toISOString()})); } catch (e) { /* Lưu điểm là tùy chọn; trang vẫn hoạt động nếu trình duyệt chặn lưu trữ. */ }
                 container.innerHTML = `
                     <div class="text-center py-8 space-y-4">
                         <div class="w-16 h-16 bg-tealmed-500 text-white rounded-full flex items-center justify-center text-2xl mx-auto shadow-xl">
@@ -1092,11 +1787,11 @@
                         <div class="text-3xl font-black text-tealmed-600 my-2">${userScore} / 15</div>
                         <p class="text-xs sm:text-sm font-bold ${rankColor}">${rankText}</p>
                         
-                        <div class="pt-4">
-                            <button onclick="resetQuiz()" class="px-6 py-3 bg-medical-700 hover:bg-medical-800 text-white font-bold rounded-xl text-xs uppercase tracking-wider shadow transition">
-                                <i class="fa-solid fa-rotate-right mr-1"></i> Làm lại bài kiểm tra
-                            </button>
+                        <div class="pt-4 flex flex-col sm:flex-row justify-center gap-3">
+                            ${wrongQuestionIndexes.length ? `<button type="button" onclick="startWrongReview()" class="px-6 py-3 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl text-xs uppercase tracking-wider shadow transition"><i class="fa-solid fa-book-open mr-1"></i> Ôn ${wrongQuestionIndexes.length} câu sai</button>` : ''}
+                            <button type="button" onclick="resetQuiz()" class="px-6 py-3 bg-medical-700 hover:bg-medical-800 text-white font-bold rounded-xl text-xs uppercase tracking-wider shadow transition"><i class="fa-solid fa-rotate-right mr-1"></i> Làm lại bài kiểm tra</button>
                         </div>
+                        <p class="text-[11px] text-slate-400">Điểm gần nhất được lưu trên trình duyệt này nếu bộ nhớ cục bộ được cho phép.</p>
                     </div>
                 `;
             }
@@ -1116,8 +1811,10 @@
             const q = quizData[currentQuizIdx];
             const isCorrect = selectedIdx === q.correct;
             if (isCorrect) {
-                userScore++;
+                if (!quizReviewMode) userScore++;
                 triggerConfetti();
+            } else if (!quizReviewMode && !wrongQuestionIndexes.includes(currentQuizIdx)) {
+                wrongQuestionIndexes.push(currentQuizIdx);
             }
 
             const container = document.getElementById('quiz-main-box');
@@ -1125,7 +1822,7 @@
                 <div class="space-y-6 ${!isCorrect ? 'animate-shake' : ''}">
                     <div class="flex items-center justify-between border-b border-slate-100 pb-4">
                         <span class="text-xs font-bold text-tealmed-600 uppercase tracking-widest">Câu hỏi ${currentQuizIdx + 1} / 15</span>
-                        <span class="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">Điểm hiện tại: ${userScore}</span>
+                        <span class="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">${quizReviewMode ? 'Chế độ ôn câu sai' : `Điểm hiện tại: ${userScore}`}</span>
                     </div>
 
                     <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-snug">${q.question}</h3>
@@ -1141,7 +1838,7 @@
                         </div>
                     </div>
 
-                    <button onclick="proceedNextQuestion()" class="w-full py-3.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl transition text-xs uppercase tracking-wider shadow-md">
+                    <button type="button" onclick="proceedNextQuestion()" class="w-full py-3.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl transition text-xs uppercase tracking-wider shadow-md">
                         ${currentQuizIdx + 1 < quizData.length ? 'Câu hỏi tiếp theo' : 'Xem kết quả bài kiểm tra'}
                     </button>
                 </div>
@@ -1149,17 +1846,43 @@
         }
 
         function proceedNextQuestion() {
-            currentQuizIdx++;
-            renderQuizCard();
+            if (quizReviewMode) {
+                reviewQueue.shift();
+                if (reviewQueue.length) {
+                    currentQuizIdx = reviewQueue[0];
+                    renderReviewQuestion();
+                } else {
+                    quizReviewMode = false;
+                    document.getElementById('quiz-main-box').innerHTML = `<div class="text-center py-8 space-y-4"><div class="text-3xl text-emerald-600"><i class="fa-solid fa-circle-check"></i></div><h3 class="text-xl font-black text-slate-900">Đã ôn xong các câu sai</h3><p class="text-sm text-slate-600">Bạn có thể làm lại toàn bộ bài kiểm tra để đánh giá mức độ ghi nhớ.</p><button type="button" onclick="resetQuiz()" class="px-6 py-3 bg-medical-700 text-white font-bold rounded-xl text-xs">Làm lại 15 câu</button></div>`;
+                }
+            } else {
+                currentQuizIdx++;
+                renderQuizCard();
+            }
         }
-
+        function renderReviewQuestion() {
+            const q = quizData[currentQuizIdx];
+            const container = document.getElementById('quiz-main-box');
+            container.innerHTML = `<div class="space-y-6"><div class="flex items-center justify-between border-b border-slate-100 pb-4"><span class="text-xs font-bold text-amber-600 uppercase">Ôn câu sai · Còn ${reviewQueue.length} câu</span><span class="text-xs text-slate-500">Câu gốc ${currentQuizIdx+1}/15</span></div><h3 class="text-sm sm:text-base font-bold text-slate-900">${q.question}</h3><div class="space-y-3">${q.options.map((opt,idx)=>`<button type="button" onclick="handleAnswerSelection(${idx})" class="w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-tealmed-500 hover:bg-teal-50 transition text-xs sm:text-sm">${opt}</button>`).join('')}</div></div>`;
+        }
+        function startWrongReview() {
+            reviewQueue = [...wrongQuestionIndexes];
+            if (!reviewQueue.length) return;
+            quizReviewMode = true;
+            currentQuizIdx = reviewQueue[0];
+            renderReviewQuestion();
+        }
         function resetQuiz() {
             currentQuizIdx = 0;
             userScore = 0;
+            wrongQuestionIndexes = [];
+            quizReviewMode = false;
+            reviewQueue = [];
             renderQuizCard();
         }
 
         renderQuizCard();
+        buildSmartSearchIndex();
     </script>
 </body>
 </html>
