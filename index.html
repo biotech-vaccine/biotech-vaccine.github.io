@@ -91,15 +91,37 @@
         .learning-stage { transition: opacity .18s ease, transform .18s ease; }
         .learning-stage.is-changing { opacity: .45; transform: translateY(3px); }
         .learning-step[aria-current="step"] { border-color: #0d9488; background: #f0fdfa; color: #115e59; box-shadow: 0 4px 12px rgba(13,148,136,.10); }
-        .reading-mode main p, .reading-mode main li, .reading-mode main td { font-size: 1.04rem !important; line-height: 1.9 !important; }
+        /* Công cụ đọc: trạng thái bật/tắt rõ ràng, tương phản tốt và dễ thao tác */
+        .reading-mode main { max-width: 100%; }
+        .reading-mode main p, .reading-mode main li, .reading-mode main td,
+        .reading-mode main th { font-size: 1.04rem !important; line-height: 1.85 !important; }
         .reading-mode main h2 { line-height: 1.25; }
         .reading-mode main .max-w-7xl { max-width: 76rem; }
-        .dark-reading { background: #0f172a !important; color: #e2e8f0 !important; }
-        .dark-reading main section { background-color: #111827 !important; color: #e2e8f0 !important; }
-        .dark-reading main section h2, .dark-reading main section h3, .dark-reading main section strong { color: #f8fafc !important; }
-        .dark-reading main section p, .dark-reading main section li, .dark-reading main section td { color: #cbd5e1 !important; }
-        .dark-reading main section .bg-white, .dark-reading main section .bg-slate-50, .dark-reading main section .bg-slate-100 { background-color: #1e293b !important; }
-        .dark-reading main section .border-slate-200, .dark-reading main section .border-slate-100 { border-color: #334155 !important; }
+        .reading-mode main section { scroll-margin-top: 6rem; }
+        .reader-setting { display:flex; align-items:center; justify-content:space-between; gap:.75rem; width:100%; padding:.65rem .7rem; border:1px solid #e2e8f0; border-radius:.75rem; background:#f8fafc; text-align:left; }
+        .reader-setting:hover { background:#f0fdfa; border-color:#99f6e4; }
+        .reader-switch { position:relative; display:inline-flex; align-items:center; width:2.55rem; height:1.45rem; flex:none; border-radius:999px; background:#cbd5e1; transition:background .18s ease; }
+        .reader-switch::after { content:''; position:absolute; left:.16rem; width:1.12rem; height:1.12rem; border-radius:50%; background:#fff; box-shadow:0 1px 3px #0002; transition:transform .18s ease; }
+        [aria-checked="true"] .reader-switch { background:#0d9488; }
+        [aria-checked="true"] .reader-switch::after { transform:translateX(1.1rem); }
+        .reader-setting:focus-visible, #reader-tools-toggle:focus-visible { outline:3px solid #2dd4bf; outline-offset:3px; }
+        .dark-reading { background:#0b1220 !important; color:#e2e8f0 !important; color-scheme:dark; }
+        .dark-reading main section { background-color:#111827 !important; color:#e2e8f0 !important; }
+        .dark-reading main section h1, .dark-reading main section h2, .dark-reading main section h3,
+        .dark-reading main section h4, .dark-reading main section strong,
+        .dark-reading main section .text-slate-900, .dark-reading main section .text-slate-800,
+        .dark-reading main section .text-slate-700 { color:#f1f5f9 !important; }
+        .dark-reading main section p, .dark-reading main section li, .dark-reading main section td,
+        .dark-reading main section th, .dark-reading main section .text-slate-600,
+        .dark-reading main section .text-slate-500 { color:#cbd5e1 !important; }
+        .dark-reading main section .bg-white, .dark-reading main section .bg-slate-50,
+        .dark-reading main section .bg-slate-100, .dark-reading main section .bg-gray-50 { background-color:#1e293b !important; }
+        .dark-reading main section .border-slate-200, .dark-reading main section .border-slate-100,
+        .dark-reading main section .border-gray-200 { border-color:#334155 !important; }
+        .dark-reading main section table { background-color:#1e293b !important; }
+        .dark-reading main section input, .dark-reading main section select,
+        .dark-reading main section textarea { background-color:#0f172a !important; color:#e2e8f0 !important; border-color:#475569 !important; }
+        .dark-reading #reading-summary { color:#cbd5e1 !important; }
         @media print {
             header, #scroll-progress, #reader-tools-panel, #reader-tools-toggle, #smart-search-modal, button { display: none !important; }
             body { background: white !important; color: black !important; }
@@ -120,18 +142,28 @@
 
     <!-- Reading tools: compact and keyboard/screen-reader friendly -->
     <div class="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2 print:hidden">
-        <div id="reader-tools-panel" class="hidden bg-white rounded-2xl shadow-2xl border border-slate-200 p-3 w-56 space-y-3" aria-label="Tùy chỉnh hiển thị">
-            <p class="text-xs font-black text-slate-800">Tùy chỉnh hiển thị</p>
+        <div id="reader-tools-panel" class="hidden bg-white rounded-2xl shadow-2xl border border-slate-200 p-3 w-64 space-y-3" aria-label="Tùy chỉnh hiển thị">
             <div class="flex items-center justify-between gap-2">
-                <span class="text-xs text-slate-600">Cỡ chữ</span>
+                <p class="text-xs font-black text-slate-800">Tùy chỉnh hiển thị</p>
+                <span class="text-[10px] text-slate-400">Công cụ đọc</span>
+            </div>
+            <div class="flex items-center justify-between gap-2 px-1">
+                <span class="text-xs font-semibold text-slate-700">Cỡ chữ</span>
                 <div class="flex gap-1">
-                    <button type="button" onclick="changeReadingFont(-1)" class="px-2 py-1 rounded border text-xs" aria-label="Giảm cỡ chữ">A−</button>
-                    <button type="button" onclick="changeReadingFont(1)" class="px-2 py-1 rounded border text-xs" aria-label="Tăng cỡ chữ">A+</button>
+                    <button type="button" onclick="changeReadingFont(-1)" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-bold hover:bg-teal-50" aria-label="Giảm cỡ chữ">A−</button>
+                    <button type="button" onclick="changeReadingFont(1)" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-bold hover:bg-teal-50" aria-label="Tăng cỡ chữ">A+</button>
                 </div>
             </div>
-            <button type="button" onclick="toggleReadingMode()" class="w-full text-left text-xs px-3 py-2 rounded-lg bg-slate-100 hover:bg-teal-50">Bật/tắt chế độ đọc dễ nhìn</button>
-            <button type="button" onclick="toggleDarkReading()" class="w-full text-left text-xs px-3 py-2 rounded-lg bg-slate-100 hover:bg-teal-50">Bật/tắt nền tối khi đọc</button>
-            <button type="button" onclick="window.print()" class="w-full text-left text-xs px-3 py-2 rounded-lg bg-slate-100 hover:bg-teal-50"><i class="fa-solid fa-print mr-2"></i>In / Lưu PDF</button>
+            <button type="button" id="reading-mode-switch" class="reader-setting" role="switch" aria-checked="false" onclick="toggleReadingMode()">
+                <span><span class="block text-xs font-bold text-slate-800">Chế độ đọc dễ nhìn</span><span class="block text-[10px] text-slate-500 mt-0.5">Chữ thoáng, dễ theo dõi hơn</span></span><span class="reader-switch" aria-hidden="true"></span>
+            </button>
+            <button type="button" id="dark-reading-switch" class="reader-setting" role="switch" aria-checked="false" onclick="toggleDarkReading()">
+                <span><span class="block text-xs font-bold text-slate-800">Nền tối khi đọc</span><span class="block text-[10px] text-slate-500 mt-0.5">Giảm độ sáng nền trang</span></span><span class="reader-switch" aria-hidden="true"></span>
+            </button>
+            <div class="border-t border-slate-100 pt-2">
+                <button type="button" onclick="window.print()" class="w-full text-left text-xs px-3 py-2 rounded-lg hover:bg-teal-50 text-slate-700"><i class="fa-solid fa-print mr-2"></i>In / Lưu PDF</button>
+            </div>
+            <p id="reader-setting-status" class="text-[10px] text-slate-400" aria-live="polite">Hai chế độ đang tắt.</p>
         </div>
         <button type="button" onclick="toggleReaderTools()" class="w-11 h-11 rounded-full bg-medical-800 hover:bg-medical-900 text-white shadow-xl" aria-label="Mở công cụ đọc" aria-expanded="false" id="reader-tools-toggle"><i class="fa-solid fa-text-height"></i></button>
     </div>
@@ -1689,8 +1721,25 @@
                 el.style.fontSize = readingFontLevel === 0 ? '' : `calc(var(--base-reading-size, 1em) + ${readingFontLevel * 0.08}em)`;
             });
         }
-        function toggleReadingMode() { document.body.classList.toggle('reading-mode'); }
-        function toggleDarkReading() { document.body.classList.toggle('dark-reading'); }
+        function syncReaderSettings() {
+            const readingOn = document.body.classList.contains('reading-mode');
+            const darkOn = document.body.classList.contains('dark-reading');
+            const readingSwitch = document.getElementById('reading-mode-switch');
+            const darkSwitch = document.getElementById('dark-reading-switch');
+            if (readingSwitch) readingSwitch.setAttribute('aria-checked', String(readingOn));
+            if (darkSwitch) darkSwitch.setAttribute('aria-checked', String(darkOn));
+            const status = document.getElementById('reader-setting-status');
+            if (status) status.textContent = readingOn && darkOn ? 'Đang bật cả hai chế độ.' : readingOn ? 'Đang bật chế độ đọc dễ nhìn.' : darkOn ? 'Đang bật nền tối khi đọc.' : 'Hai chế độ đang tắt.';
+        }
+        function toggleReadingMode() {
+            document.body.classList.toggle('reading-mode');
+            syncReaderSettings();
+        }
+        function toggleDarkReading() {
+            document.body.classList.toggle('dark-reading');
+            syncReaderSettings();
+        }
+        syncReaderSettings();
 
 
         const quizData = [
