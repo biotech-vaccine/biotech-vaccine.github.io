@@ -190,13 +190,13 @@
                 <a href="#lich-su" class="hover:text-tealmed-600 transition py-1">Lịch Sử</a>
                 <a href="#quy-trinh" class="hover:text-tealmed-600 transition py-1">Quy Trình</a>
                 <a href="#hoc-tuong-tac" class="hover:text-tealmed-600 transition py-1">Mô Phỏng</a>
-                <a href="#tu-dien" class="hover:text-tealmed-600 transition py-1">Từ Điển</a>
                 <a href="#phan-loai" class="hover:text-tealmed-600 transition py-1">Phân Loại</a>
                 <a href="#so-sanh" class="hover:text-tealmed-600 transition py-1">So Sánh</a>
                 <a href="#so-do" class="hover:text-tealmed-600 transition py-1">Sơ Đồ</a>
                 <a href="#co-che" class="hover:text-tealmed-600 transition py-1">Miễn Dịch</a>
                 <a href="#ung-dung" class="hover:text-tealmed-600 transition py-1">Ứng Dụng</a>
                 <a href="#thach-thuc" class="hover:text-tealmed-600 transition py-1">Thách Thức</a>
+                <a href="#tu-dien" class="hover:text-tealmed-600 transition py-1">Thuật Ngữ</a>
                 <a href="#trac-nghiem" class="hover:text-tealmed-600 transition py-1 text-tealmed-600 font-black">Trắc Nghiệm</a>
             </nav>
 
@@ -234,13 +234,13 @@
             <a href="#lich-su" onclick="toggleMobileMenu()" class="block text-slate-700 hover:text-tealmed-600 py-1">4. Lịch Sử Phát Triển (1970 - 2026)</a>
             <a href="#quy-trinh" onclick="toggleMobileMenu()" class="block text-slate-700 hover:text-tealmed-600 py-1">5. Quy Trình Sản Xuất 6 Bước Y Khoa</a>
             <a href="#hoc-tuong-tac" onclick="toggleMobileMenu()" class="block text-slate-700 hover:text-tealmed-600 py-1">6. Mô Phỏng Tương Tác</a>
-            <a href="#tu-dien" onclick="toggleMobileMenu()" class="block text-slate-700 hover:text-tealmed-600 py-1">Từ Điển Thuật Ngữ</a>
             <a href="#phan-loai" onclick="toggleMobileMenu()" class="block text-slate-700 hover:text-tealmed-600 py-1">6. Phân Loại Nền Tảng Vaccine</a>
             <a href="#so-sanh" onclick="toggleMobileMenu()" class="block text-slate-700 hover:text-tealmed-600 py-1">7. Bảng So Sánh 6 Tiêu Chí</a>
             <a href="#co-che" onclick="toggleMobileMenu()" class="block text-slate-700 hover:text-tealmed-600 py-1">8. Cơ Chế Miễn Dịch Phân Tử</a>
             <a href="#ung-dung" onclick="toggleMobileMenu()" class="block text-slate-700 hover:text-tealmed-600 py-1">9. Ứng Dụng Thực Tế Điển Hình</a>
             <a href="#thach-thuc" onclick="toggleMobileMenu()" class="block text-slate-700 hover:text-tealmed-600 py-1">10. Thách Thức Kỹ Thuật & Xu Hướng AI</a>
             <a href="#so-do" onclick="toggleMobileMenu()" class="block text-slate-700 hover:text-tealmed-600 py-1">11. Sơ Đồ Tóm Tắt Kiến Thức</a>
+            <a href="#tu-dien" onclick="toggleMobileMenu()" class="block text-slate-700 hover:text-tealmed-600 py-1">Tra Cứu Thuật Ngữ</a>
             <a href="#trac-nghiem" onclick="toggleMobileMenu()" class="block text-tealmed-600 font-bold py-1">12. Trắc Nghiệm Tương Tác 15 Câu</a>
         </div>
     </header>
@@ -728,24 +728,6 @@
         </div>
     </section>
 
-    <!-- Từ điển thuật ngữ -->
-    <section id="tu-dien" class="py-20 bg-slate-50 border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-10">
-                <span class="text-xs font-black text-tealmed-600 uppercase tracking-widest block mb-1">Tra cứu nhanh</span>
-                <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Từ Điển Thuật Ngữ Sinh Học</h2>
-                <p class="text-sm text-slate-600 mt-3">Tra cứu các thuật ngữ xuất hiện trong báo cáo. Định nghĩa được viết ngắn gọn để hỗ trợ học tập, không thay thế mô tả chuyên ngành đầy đủ.</p>
-                <div class="w-16 h-1 bg-tealmed-500 mx-auto mt-3 rounded-full"></div>
-            </div>
-            <div class="max-w-2xl mx-auto mb-6 relative">
-                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                <input id="glossary-search" type="search" oninput="filterGlossary(this.value)" placeholder="Tìm thuật ngữ: plasmid, CHO, VLP, MHC..." class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-tealmed-500" aria-label="Tìm thuật ngữ trong từ điển">
-            </div>
-            <div id="glossary-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" aria-live="polite"></div>
-            <p id="glossary-empty" class="hidden text-center text-sm text-slate-500 mt-6">Không tìm thấy thuật ngữ phù hợp.</p>
-        </div>
-    </section>
-
     <!-- Chương 6: Phân Loại Nền Tảng Vaccine -->
     <section id="phan-loai" class="py-20 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -848,7 +830,7 @@
                             <option value="all">Tất cả tiêu chí</option>
                             <option value="structure">Thành phần & cách tạo kháng nguyên</option>
                             <option value="immune">Đáp ứng miễn dịch</option>
-                            <option value="practical">Ví dụ & lưu ý</option>
+                            <option value="practical">Ví dụ tiêu biểu & điểm cần phân biệt</option>
                         </select>
                     </div>
                 </div>
@@ -874,8 +856,11 @@
                         </select>
                     </label>
                 </div>
-                <div id="platform-explorer-panel" class="grid md:grid-cols-3 gap-4" aria-live="polite"></div>
-            </div>
+                <div id="platform-explorer-panel" class="grid sm:grid-cols-2 xl:grid-cols-3 gap-4" aria-live="polite"></div>
+                <div class="mt-5 rounded-xl border border-sky-200 bg-sky-50 p-4 text-xs text-sky-950 leading-relaxed">
+                    <strong>Ghi nhớ khi so sánh:</strong> “Protein tái tổ hợp” và “VLP” đưa kháng nguyên đã được sản xuất trước vào cơ thể; vector virus, mRNA và DNA đưa thông tin di truyền để tế bào tạo kháng nguyên. Các đặc điểm dưới đây là nguyên lý chung, không thay thế thông tin của từng vaccine cụ thể.
+                </div>
+</div>
         </div>
     </section>
 
@@ -1081,6 +1066,25 @@
             </div>
         </div>
     </section>
+
+    <!-- Mục thuật ngữ chuyên ngành -->
+    <section id="tu-dien" class="py-16 bg-slate-50 border-y border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-8">
+                <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Thuật Ngữ Cần Biết</h2>
+                <p class="text-sm text-slate-600 mt-3">Các thuật ngữ được gom theo chủ đề. Chọn từng mục để đọc giải thích; có thể tìm bằng tiếng Việt hoặc tiếng Anh.</p>
+                <div class="w-16 h-1 bg-tealmed-500 mx-auto mt-3 rounded-full"></div>
+            </div>
+            <div class="max-w-2xl mx-auto mb-6 relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                <input id="glossary-search" type="search" oninput="filterGlossary(this.value)" placeholder="Tìm thuật ngữ: kháng nguyên, plasmid, MHC, VLP..." class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-tealmed-500" aria-label="Tìm thuật ngữ trong báo cáo">
+            </div>
+            <div id="glossary-list" class="space-y-4" aria-live="polite"></div>
+            <p id="glossary-empty" class="hidden text-center text-sm text-slate-500 mt-6">Không tìm thấy thuật ngữ phù hợp.</p>
+            <p class="text-[11px] text-slate-500 text-center mt-6">Mẹo: các thuật ngữ được mở rộng để giải thích đúng ngữ cảnh vaccine; không phải mọi đặc điểm đều áp dụng giống nhau cho tất cả sản phẩm.</p>
+        </div>
+    </section>
+
 
     <!-- Hệ Thống Trắc Nghiệm Tương Tác 15 Câu -->
     <section id="trac-nghiem" class="py-20 bg-slate-100">
@@ -1597,28 +1601,50 @@
         function stepImmuneSimulation(delta) { setSimulationStep('immune', immuneStep + delta); }
         document.querySelectorAll('.learning-step').forEach(btn => btn.addEventListener('click', () => setSimulationStep(btn.dataset.sim, Number(btn.dataset.step))));
 
-        const glossaryTerms = [
-            ['Adjuvant (Tá dược)','Thành phần được phối hợp trong một số vaccine nhằm tăng cường hoặc định hướng đáp ứng miễn dịch. Loại và lượng tá dược phụ thuộc công thức từng vaccine.'],
-            ['Antigen (Kháng nguyên)','Phân tử hoặc cấu trúc được hệ miễn dịch nhận diện; trong vaccine protein, kháng nguyên thường là protein hoặc một phần protein của tác nhân gây bệnh.'],
-            ['CHO','Dòng tế bào buồng trứng chuột hamster Trung Quốc, được dùng trong sản xuất một số protein tái tổ hợp. Kiểu biến đổi sau dịch mã không mặc nhiên giống hoàn toàn tế bào người.'],
-            ['Expression vector (Vector biểu hiện)','Phân tử hoặc hệ mang trình tự di truyền cùng các yếu tố điều hòa cần thiết để biểu hiện gen trong một hệ chủ cụ thể.'],
-            ['MHC I','Phân tử trình diện peptide chủ yếu có nguồn gốc nội sinh cho tế bào T CD8+. Một số tế bào chuyên biệt có thể trình diện chéo peptide ngoại sinh qua MHC I.'],
-            ['MHC II','Phân tử trình diện peptide thường có nguồn gốc ngoại sinh cho tế bào T CD4+, đặc biệt trên các tế bào trình diện kháng nguyên chuyên nghiệp.'],
-            ['Plasmid','Phân tử DNA thường dạng vòng, tồn tại độc lập với nhiễm sắc thể ở nhiều vi khuẩn; plasmid được cải biến có thể dùng làm vector trong công nghệ DNA tái tổ hợp.'],
-            ['Promoter (Vùng khởi động)','Trình tự DNA giúp khởi đầu và điều hòa phiên mã. Promoter phải tương thích với bộ máy phiên mã của hệ biểu hiện được chọn.'],
-            ['Recombinant DNA (DNA tái tổ hợp)','Phân tử DNA được tạo bằng cách kết hợp các trình tự DNA theo thiết kế; được dùng trong nghiên cứu và sản xuất sinh học.'],
-            ['Sf9','Dòng tế bào côn trùng có nguồn gốc từ Spodoptera frugiperda, thường được dùng trong hệ vector baculovirus để biểu hiện protein tái tổ hợp.'],
-            ['Tfh','Tế bào T hỗ trợ nang (follicular helper T cell), hỗ trợ tế bào B trong đáp ứng trung tâm mầm, chuyển lớp kháng thể và trưởng thành ái lực.'],
-            ['VLP (Virus-like particle)','Hạt giống virus về cấu trúc nhờ protein vỏ tự lắp ráp nhưng không chứa bộ gen virus hoàn chỉnh; VLP không tự nhân lên như virus có khả năng nhân bản.'],
-            ['Transformation / Transfection','Transformation thường chỉ việc đưa DNA vào vi khuẩn hoặc một số nấm men; transfection thường dùng cho việc đưa acid nucleic vào tế bào nhân thực. Cách dùng thuật ngữ tùy hệ và kỹ thuật.']
+        const glossaryGroups = [
+            {title:'1. Khái niệm sinh học cơ bản', terms:[
+                ['Antigen (Kháng nguyên)','Kháng nguyên là phân tử hoặc cấu trúc có thể được thụ thể của hệ miễn dịch nhận diện. Trong vaccine, kháng nguyên thường là protein hoặc một phần của tác nhân gây bệnh, được chọn để hệ miễn dịch học cách nhận biết. Cần phân biệt tính kháng nguyên (có thể được nhận diện/gắn đặc hiệu) với tính sinh miễn dịch (có khả năng khởi phát đáp ứng miễn dịch).'],
+                ['Epitope (Quyết định kháng nguyên)','Epitope là phần cụ thể của kháng nguyên được kháng thể, thụ thể tế bào B hoặc thụ thể tế bào T nhận diện. Một protein có thể chứa nhiều epitope khác nhau. Cấu trúc không gian và cách protein được xử lý có thể ảnh hưởng epitope nào được hệ miễn dịch nhận biết.'],
+                ['Antibody (Kháng thể)','Kháng thể là protein miễn dịch do tế bào plasma (tương bào) tạo ra, có khả năng gắn đặc hiệu với kháng nguyên. Kháng thể có thể trung hòa tác nhân hoặc độc tố, đồng thời đánh dấu mục tiêu để các thành phần miễn dịch khác xử lý. Vaccine có thể kích thích cơ thể tạo kháng thể, nhưng mức độ và chức năng kháng thể phụ thuộc từng vaccine.'],
+                ['Adjuvant (Tá dược)','Tá dược là thành phần được thêm vào một số vaccine nhằm tăng cường hoặc điều chỉnh đáp ứng miễn dịch đối với kháng nguyên. Tá dược có thể hỗ trợ hoạt hóa miễn dịch bẩm sinh, cải thiện cường độ hoặc độ bền đáp ứng, và đôi khi giúp giảm lượng kháng nguyên cần dùng. Không phải vaccine nào cũng có tá dược; loại tá dược và vai trò của nó phụ thuộc công thức cụ thể.'],
+                ['Recombinant DNA (DNA tái tổ hợp)','DNA tái tổ hợp là phân tử DNA được tạo bằng cách kết hợp các trình tự di truyền theo thiết kế. Trong sản xuất protein vaccine, trình tự mã hóa kháng nguyên có thể được đưa vào cấu trúc di truyền phù hợp để tế bào chủ biểu hiện protein. DNA tái tổ hợp là công cụ/cấu trúc di truyền, không đồng nghĩa với protein kháng nguyên cuối cùng.']
+            ]},
+            {title:'2. Công nghệ biểu hiện và sản xuất', terms:[
+                ['Plasmid','Plasmid là phân tử DNA nhỏ, thường dạng vòng và có khả năng duy trì, nhân bản độc lập với nhiễm sắc thể trong một số tế bào như vi khuẩn. Trong công nghệ sinh học, plasmid có thể được thiết kế làm vector mang gen, vùng khởi động và các trình tự cần thiết. Không phải mọi vector đều là plasmid và plasmid dùng trong sản xuất không phải thành phần mặc định của mọi loại vaccine.'],
+                ['Expression vector (Vector biểu hiện)','Vector biểu hiện là cấu trúc di truyền mang gen cần biểu hiện cùng các yếu tố điều hòa giúp tế bào chủ đọc và tạo sản phẩm mong muốn. Các thành phần thường gặp gồm promoter và những trình tự hỗ trợ biểu hiện hoặc chọn lọc. Vector phải tương thích với hệ chủ; một cấu trúc dùng cho vi khuẩn không mặc nhiên hoạt động giống hệt trong tế bào động vật.'],
+                ['Promoter (Vùng khởi động)','Promoter là trình tự DNA có vai trò khởi đầu và điều hòa quá trình phiên mã, tức quá trình tạo RNA từ khuôn DNA. Promoter quyết định ở mức độ nào, khi nào và trong loại tế bào nào gen có thể được phiên mã. Vì bộ máy phiên mã khác nhau giữa các hệ chủ, promoter cần được lựa chọn phù hợp với hệ biểu hiện.'],
+                ['CHO','CHO là viết tắt của Chinese hamster ovary, dòng tế bào có nguồn gốc từ buồng trứng chuột hamster Trung Quốc. Đây là một hệ tế bào động vật có vú được sử dụng rộng rãi để sản xuất protein tái tổ hợp, đặc biệt khi cần một số biến đổi sau dịch mã như glycosyl hóa. Tuy vậy, kiểu glycosyl hóa của CHO không hoàn toàn giống tế bào người và cần được đánh giá theo từng protein/sản phẩm.'],
+                ['Sf9','Sf9 là dòng tế bào côn trùng có nguồn gốc từ sâu bướm Spodoptera frugiperda. Dòng tế bào này thường được sử dụng cùng hệ vector baculovirus để biểu hiện protein tái tổ hợp hoặc tạo một số cấu trúc VLP. Đặc điểm xử lý protein và glycosyl hóa của tế bào côn trùng khác tế bào động vật có vú, nên tính phù hợp phụ thuộc loại kháng nguyên.'],
+                ['Transformation / Transfection (Biến nạp / chuyển nhiễm)','Transformation thường dùng để chỉ việc đưa DNA vào vi khuẩn và một số hệ vi sinh vật; transfection thường chỉ việc đưa DNA hoặc RNA vào tế bào nhân thực bằng phương pháp không sử dụng virus. Hai thuật ngữ mô tả thao tác đưa vật liệu di truyền vào tế bào, không phải quá trình tế bào tạo protein. Cách dùng có thể thay đổi đôi chút tùy hệ sinh học và tài liệu chuyên ngành.']
+            ]},
+            {title:'3. Miễn dịch và trình diện kháng nguyên', terms:[
+                ['APC (Antigen-presenting cell – Tế bào trình diện kháng nguyên)','APC là tế bào thu nhận kháng nguyên, xử lý chúng thành các peptide rồi đưa peptide lên bề mặt gắn với phân tử MHC để tế bào T nhận diện. Các APC chuyên nghiệp quan trọng gồm tế bào tua, đại thực bào và tế bào B. Tế bào tua có vai trò nổi bật trong việc khởi động đáp ứng tế bào T chưa được hoạt hóa.'],
+                ['MHC I','MHC lớp I là nhóm phân tử trình diện peptide, thường có nguồn gốc từ protein được tạo bên trong tế bào, lên bề mặt tế bào. Phức hợp peptide–MHC I được tế bào T CD8+ nhận diện; tế bào T CD8+ đã hoạt hóa có thể tiêu diệt tế bào mang kháng nguyên phù hợp. MHC I được biểu hiện trên hầu hết tế bào có nhân.'],
+                ['MHC II','MHC lớp II là nhóm phân tử thường trình diện peptide có nguồn gốc từ protein ngoại bào đã được tế bào thu nhận và xử lý. Phức hợp peptide–MHC II được tế bào T CD4+ nhận diện; các tế bào T hỗ trợ sau đó điều phối nhiều hoạt động miễn dịch, trong đó có hỗ trợ tế bào B tạo kháng thể. MHC II chủ yếu xuất hiện trên các APC chuyên nghiệp.'],
+                ['Tfh (T follicular helper – T hỗ trợ nang)','Tfh là nhóm tế bào T CD4+ chuyên hỗ trợ tế bào B trong nang lympho và trung tâm mầm. Tfh cung cấp tín hiệu và cytokine giúp tế bào B tăng sinh, chuyển lớp kháng thể và trải qua quá trình trưởng thành ái lực. Quá trình này góp phần tạo ra kháng thể có khả năng gắn kháng nguyên tốt hơn và hình thành tế bào B nhớ.']
+            ]},
+            {title:'4. Cấu trúc nền tảng vaccine', terms:[
+                ['VLP (Virus-like particle – Hạt giống virus)','VLP là cấu trúc gồm các protein virus tự lắp ráp thành hạt có hình thái và cách sắp xếp bề mặt tương tự virus, nhưng không chứa bộ gen virus hoàn chỉnh cần thiết để nhân lên. Việc lặp lại kháng nguyên trên bề mặt có thể giúp hệ miễn dịch nhận diện hiệu quả. VLP không phải virus sống và cũng không đồng nghĩa với mọi vaccine tiểu đơn vị protein; thành phần cụ thể tùy nền tảng.']
+            ]}
         ];
         function renderGlossary(filter='') {
             const list = document.getElementById('glossary-list');
             if (!list) return;
             const q = normalizeVietnamese(filter.trim());
-            const matches = glossaryTerms.filter(([term, desc]) => normalizeVietnamese(term + ' ' + desc).includes(q));
-            list.innerHTML = matches.map(([term, desc]) => `<article class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm"><h3 class="font-black text-sm text-slate-900 mb-2">${term}</h3><p class="text-xs text-slate-600 leading-relaxed">${desc}</p></article>`).join('');
-            document.getElementById('glossary-empty').classList.toggle('hidden', matches.length > 0);
+            let totalMatches = 0;
+            list.innerHTML = glossaryGroups.map((group, groupIndex) => {
+                const terms = group.terms.filter(([term, desc]) => normalizeVietnamese(term + ' ' + desc).includes(q));
+                if (!terms.length) return '';
+                totalMatches += terms.length;
+                return `<section class="glossary-group bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm" data-glossary-group="${groupIndex}">
+                    <h3 class="font-black text-sm sm:text-base text-slate-800 mb-3">${group.title}<span class="ml-2 text-[10px] font-semibold text-slate-400">${terms.length} thuật ngữ</span></h3>
+                    <div class="grid md:grid-cols-2 gap-2">${terms.map(([term, desc]) => `<details class="glossary-term group border border-slate-200 rounded-xl bg-slate-50 open:bg-teal-50/40 open:border-teal-200" ${q ? 'open' : ''}>
+                        <summary class="cursor-pointer list-none flex items-center justify-between gap-3 p-3 text-sm font-bold text-slate-800"><span>${term}</span><i class="fa-solid fa-chevron-down text-[10px] text-slate-400 transition-transform group-open:rotate-180"></i></summary>
+                        <p class="px-3 pb-3 text-xs sm:text-[13px] leading-relaxed text-slate-600">${desc}</p>
+                    </details>`).join('')}</div>
+                </section>`;
+            }).join('');
+            document.getElementById('glossary-empty').classList.toggle('hidden', totalMatches > 0);
         }
         function filterGlossary(value) { renderGlossary(value); }
         renderGlossary();
@@ -1650,7 +1676,7 @@
             {key:'structure',group:'structure',label:'Thành phần được đưa vào cơ thể'},
             {key:'production',group:'structure',label:'Cách tạo kháng nguyên',field:'production'},
             {key:'immune',group:'immune',label:'Con đường đáp ứng miễn dịch'},
-            {key:'practical',group:'practical',label:'Ví dụ và lưu ý khi diễn giải'}
+            {key:'practical',group:'practical',label:'Ví dụ tiêu biểu & điểm cần phân biệt'}
         ];
         const comparisonProduction = {
             protein:'Sản xuất protein trong hệ chủ phù hợp; thu hồi và tinh chế kháng nguyên trước khi phối chế.',
@@ -1694,17 +1720,91 @@
         }
         updateComparison();
 
+        // Nội dung khám phá nền tảng: dữ liệu có cấu trúc để tránh lệch chỉ số/undefined.
         const platformDetails = {
-            protein: ['Kháng nguyên đưa vào','Protein được tạo trong hệ biểu hiện bên ngoài cơ thể, sau đó thu hồi và tinh chế trước khi phối chế.','Thường kích hoạt đáp ứng kháng thể và CD4+; trình diện chéo có thể xảy ra nhưng không mặc định.','Ví dụ: vaccine viêm gan B tái tổ hợp, Shingrix.'],
-            vlp: ['Hạt protein tự lắp ráp','Các protein cấu trúc tự lắp ráp thành hạt giống virus nhưng không mang bộ gen virus hoàn chỉnh.','Cấu trúc lặp lại có thể hỗ trợ nhận diện miễn dịch; đáp ứng phụ thuộc loại VLP và công thức.','Ví dụ: vaccine HPV dựa trên protein L1 tạo VLP.'],
-            vector: ['Gen được vận chuyển bởi vector virus','Vector mang trình tự mã hóa kháng nguyên vào tế bào để tế bào biểu hiện kháng nguyên. Một số vector có khả năng nhân lên hạn chế hoặc không nhân lên tùy thiết kế.','Có thể kích hoạt đáp ứng tế bào và kháng thể; miễn dịch sẵn có với vector có thể ảnh hưởng đáp ứng.','Ví dụ: một số vaccine Ebola và COVID-19 dùng vector virus.'],
-            mrna: ['mRNA làm khuôn tổng hợp protein','mRNA được đưa vào tế bào, ribosome dịch mã thành protein kháng nguyên; mRNA không cần tích hợp vào DNA nhân tế bào để thực hiện chức năng.','Protein tạo trong tế bào có thể đi vào con đường trình diện MHC I; đáp ứng tổng thể phụ thuộc công thức và cơ địa.','Ví dụ: một số vaccine COVID-19 mRNA.'],
-            dna: ['DNA mang chỉ dẫn di truyền','DNA plasmid mang gen mã hóa kháng nguyên được đưa vào tế bào; tế bào phiên mã thành mRNA rồi dịch mã thành protein.','Có thể tạo đáp ứng kháng thể và tế bào T; hiệu quả phụ thuộc cách đưa DNA vào tế bào và công thức.','Ví dụ: một số vaccine DNA đã được cấp phép ở một số quốc gia; tình trạng cấp phép tùy thị trường.']
+            protein: {
+                name: 'Protein tái tổ hợp',
+                intro: 'Đưa trực tiếp một protein kháng nguyên đã được tạo và tinh chế bằng công nghệ sinh học vào cơ thể. Người được tiêm không cần tự tạo protein đó từ bản hướng dẫn di truyền của vaccine.',
+                cards: [
+                    {label:'Thành phần vaccine', title:'Protein kháng nguyên tinh sạch', body:'Thành phần chính là một protein hoặc một phần protein đặc hiệu của mầm bệnh. Vaccine không cần chứa toàn bộ virus hay vi khuẩn gây bệnh.'},
+                    {label:'Cách sản xuất', title:'Tạo protein bằng hệ biểu hiện', body:'Gen mã hóa kháng nguyên được đưa vào một hệ biểu hiện phù hợp, chẳng hạn tế bào nấm men, vi khuẩn hoặc tế bào côn trùng. Tế bào tạo protein; protein được thu hồi, tinh chế và kiểm soát chất lượng trước khi phối chế vaccine.'},
+                    {label:'Sau khi tiêm', title:'Hệ miễn dịch nhận diện protein', body:'Các tế bào trình diện kháng nguyên thu nhận protein, phân giải thành các đoạn peptide và trình diện cho tế bào T hỗ trợ. Tế bào B được hoạt hóa, biệt hóa và tạo kháng thể đặc hiệu; một phần tế bào miễn dịch trở thành tế bào nhớ.'},
+                    {label:'Đáp ứng miễn dịch', title:'Nổi bật là đáp ứng kháng thể', body:'Protein ngoại sinh thường được xử lý qua con đường trình diện MHC II, hỗ trợ hoạt hóa tế bào T CD4+. Trình diện chéo qua MHC I và hoạt hóa tế bào T CD8+ có thể xảy ra trong một số điều kiện, nhưng không nên xem là đặc điểm chắc chắn của mọi vaccine protein.'},
+                    {label:'Ưu điểm', title:'Không chứa mầm bệnh sống', body:'Không có virus hoặc vi khuẩn sống có khả năng nhân lên trong vaccine. Nền tảng này cho phép tập trung vào kháng nguyên cần thiết và có thể dùng công nghệ sản xuất protein đã được thiết lập. Một số công thức cần tá dược để tăng cường đáp ứng miễn dịch.'},
+                    {label:'Hạn chế & ví dụ', title:'Phụ thuộc cấu trúc và công thức', body:'Protein phải giữ được cấu trúc phù hợp để hệ miễn dịch nhận diện; quy trình tinh chế và kiểm soát chất lượng có vai trò quan trọng. Một số vaccine cần nhiều liều hoặc tá dược. Ví dụ: vaccine viêm gan B tái tổ hợp và vaccine zona tái tổ hợp Shingrix.'}
+                ]
+            },
+            vlp: {
+                name: 'Hạt giống virus (VLP)',
+                intro: 'VLP là các hạt protein có hình dạng và cách sắp xếp bề mặt giống virus, nhưng không chứa bộ gen virus hoàn chỉnh. Chúng mô phỏng “vỏ” virus để hệ miễn dịch nhận diện mà không phải là virus có khả năng nhân lên.',
+                cards: [
+                    {label:'Thành phần vaccine', title:'Hạt protein không có bộ gen', body:'VLP được cấu tạo từ một hoặc nhiều protein cấu trúc của virus. Với vaccine HPV, protein L1 của capsid có thể tự lắp ráp thành các hạt giống virus; các hạt này không chứa vật liệu di truyền HPV.'},
+                    {label:'Cách sản xuất', title:'Biểu hiện protein rồi tự lắp ráp', body:'Gen mã hóa protein cấu trúc được biểu hiện trong hệ sản xuất thích hợp. Sau khi tạo ra, các protein có thể tự lắp ráp thành cấu trúc hạt; VLP được thu hồi, tinh chế và phối chế thành vaccine. Cách sản xuất cụ thể thay đổi theo loại VLP.'},
+                    {label:'Sau khi tiêm', title:'Bề mặt hạt mô phỏng virus', body:'VLP trình bày nhiều bản sao kháng nguyên theo trật tự lặp lại trên bề mặt. Hệ miễn dịch nhận diện các cấu trúc này như dấu hiệu của tác nhân lạ, từ đó hoạt hóa tế bào B và các tế bào hỗ trợ miễn dịch.'},
+                    {label:'Đáp ứng miễn dịch', title:'Có thể kích thích kháng thể mạnh', body:'Cách sắp xếp lặp lại của kháng nguyên có thể liên kết và hoạt hóa thụ thể trên tế bào B hiệu quả. Đáp ứng cuối cùng vẫn phụ thuộc loại VLP, kháng nguyên, tá dược, liều và lịch tiêm; không phải VLP nào cũng tạo đáp ứng giống nhau.'},
+                    {label:'Ưu điểm', title:'Giống virus về hình thái, không phải virus', body:'VLP có thể mô phỏng cấu trúc bề mặt của virus để hệ miễn dịch nhận diện, trong khi không mang bộ gen virus hoàn chỉnh và không thể tự nhân lên như virus. Đây là điểm khác biệt quan trọng giữa VLP và virus sống.'},
+                    {label:'Hạn chế & ví dụ', title:'Lắp ráp và sản xuất có thể phức tạp', body:'Việc tạo đúng cấu trúc hạt, tinh chế và duy trì tính đồng nhất có thể đòi hỏi quy trình sản xuất phức tạp. Ví dụ điển hình là vaccine HPV: protein L1 tái tổ hợp tự lắp ráp thành VLP. VLP không đồng nghĩa với mọi vaccine tiểu đơn vị protein.'}
+                ]
+            },
+            vector: {
+                name: 'Vector virus',
+                intro: 'Sử dụng một virus được biến đổi làm phương tiện vận chuyển gen mã hóa kháng nguyên vào tế bào. Tế bào nhận chỉ dẫn và tự biểu hiện kháng nguyên để hệ miễn dịch học cách nhận diện.',
+                cards: [
+                    {label:'Thành phần vaccine', title:'Vector virus mang gen kháng nguyên', body:'Vaccine chứa một vector virus đã được thiết kế để mang trình tự gen mã hóa kháng nguyên cần tạo ra. Vector không nhất thiết là virus gây bệnh đang được nhắm tới; nó đóng vai trò phương tiện vận chuyển.'},
+                    {label:'Cách thiết kế', title:'Điều chỉnh vector theo mục tiêu', body:'Vector được biến đổi để mang gen kháng nguyên và có thể được thiết kế không nhân lên hoặc vẫn nhân lên trong những giới hạn được xác định. Không nên khẳng định tất cả vaccine vector đều có cùng khả năng nhân lên; điều này tùy loại vector và thiết kế.'},
+                    {label:'Sau khi tiêm', title:'Tế bào biểu hiện kháng nguyên', body:'Vector đưa thông tin di truyền vào tế bào. Tế bào sử dụng gen đó để tạo protein kháng nguyên; sau đó kháng nguyên được xử lý và hệ miễn dịch nhận diện. Cơ chế cụ thể còn tùy vector và loại tế bào được tiếp cận.'},
+                    {label:'Đáp ứng miễn dịch', title:'Có thể tạo đáp ứng kháng thể và tế bào T', body:'Kháng nguyên được tạo bên trong tế bào có thể đi vào con đường trình diện MHC I, góp phần hoạt hóa tế bào T CD8+. Kháng nguyên cũng có thể được trình diện qua các con đường khác, hỗ trợ đáp ứng kháng thể và tế bào T CD4+.'},
+                    {label:'Ưu điểm', title:'Đưa được chỉ dẫn vào tế bào', body:'Vector có thể vận chuyển gen mã hóa kháng nguyên và kích thích đồng thời nhiều nhánh của hệ miễn dịch. Nền tảng này đã được ứng dụng trong một số vaccine phòng bệnh ở người.'},
+                    {label:'Hạn chế & ví dụ', title:'Miễn dịch chống vector là yếu tố cần xét', body:'Miễn dịch có sẵn hoặc hình thành sau lần tiêm trước đối với chính vector có thể ảnh hưởng mức độ đáp ứng với kháng nguyên. Việc thiết kế, sản xuất và đánh giá an toàn phụ thuộc từng vector. Ví dụ: một số vaccine Ebola và COVID-19 sử dụng vector virus.'}
+                ]
+            },
+            mrna: {
+                name: 'mRNA',
+                intro: 'Đưa vào tế bào phân tử RNA thông tin mang bản hướng dẫn để tế bào tạm thời tổng hợp protein kháng nguyên. Vaccine cung cấp “bản hướng dẫn” chứ không đưa sẵn protein kháng nguyên làm thành phần hoạt chất chính.',
+                cards: [
+                    {label:'Thành phần vaccine', title:'mRNA mang mã tạo kháng nguyên', body:'mRNA tổng hợp chứa trình tự mã hóa một protein hoặc một phần protein của tác nhân gây bệnh. Trong nhiều vaccine hiện hành, mRNA được bao bọc trong hạt nano lipid để bảo vệ và hỗ trợ đưa vào tế bào.'},
+                    {label:'Cách tạo vaccine', title:'Tổng hợp mRNA theo trình tự đã chọn', body:'Trình tự mã hóa kháng nguyên được thiết kế và dùng làm khuôn để tạo mRNA bằng quy trình sản xuất sinh học. Sau các bước tinh sạch và kiểm soát chất lượng, mRNA được phối hợp với hệ vận chuyển phù hợp, thường là hạt nano lipid.'},
+                    {label:'Sau khi tiêm', title:'Ribosome dịch mã ở tế bào chất', body:'Sau khi mRNA đến tế bào chất, ribosome đọc thông tin trên mRNA và tổng hợp protein kháng nguyên. mRNA tồn tại tạm thời rồi bị các cơ chế bình thường của tế bào phân giải; nó không cần đi vào nhân tế bào để được dịch mã.'},
+                    {label:'Đáp ứng miễn dịch', title:'Kháng nguyên được tạo ngay trong tế bào', body:'Protein được tạo ra có thể được xử lý và trình diện qua MHC I; kháng nguyên cũng có thể được tế bào miễn dịch thu nhận và trình diện qua các con đường khác. Vì vậy có thể hình thành đáp ứng kháng thể và tế bào T, tùy công thức vaccine.'},
+                    {label:'Ưu điểm', title:'Có thể thiết kế và điều chỉnh trình tự', body:'Khi đã xác định được trình tự gen mục tiêu, mRNA có thể được thiết kế theo trình tự đó mà không cần nuôi cấy toàn bộ tác nhân gây bệnh để làm kháng nguyên. Nền tảng có tính linh hoạt trong thiết kế, nhưng vẫn cần thử nghiệm và đánh giá chất lượng nghiêm ngặt.'},
+                    {label:'Hạn chế & ví dụ', title:'mRNA cần được bảo vệ và bảo quản phù hợp', body:'mRNA dễ bị phân giải nên cần hệ vận chuyển và điều kiện bảo quản phù hợp với từng sản phẩm. Công thức, phản ứng sau tiêm và yêu cầu bảo quản không giống nhau ở mọi vaccine. Ví dụ: vaccine COVID-19 của Pfizer-BioNTech và Moderna.'}
+                ]
+            },
+            dna: {
+                name: 'DNA',
+                intro: 'Đưa DNA mang gen mã hóa kháng nguyên vào tế bào. Tế bào sử dụng thông tin trên DNA để tạo mRNA, rồi dùng mRNA làm khuôn tổng hợp protein kháng nguyên.',
+                cards: [
+                    {label:'Thành phần vaccine', title:'DNA, thường ở dạng plasmid', body:'Thành phần mang thông tin di truyền thường là plasmid DNA vòng nhỏ có trình tự mã hóa kháng nguyên và các yếu tố điều hòa cần thiết cho biểu hiện gen trong tế bào.'},
+                    {label:'Cách sản xuất', title:'Tạo và tinh sạch plasmid DNA', body:'Plasmid mang gen kháng nguyên được tạo bằng quy trình sản xuất sinh học, sau đó thu hồi, tinh chế và kiểm soát chất lượng. Sản phẩm cuối được thiết kế để cung cấp DNA làm bản hướng dẫn, không phải protein kháng nguyên đã tạo sẵn.'},
+                    {label:'Sau khi tiêm', title:'DNA được phiên mã thành mRNA', body:'Sau khi DNA vào tế bào và tiếp cận được nhân tế bào, tế bào có thể phiên mã trình tự gen thành mRNA. mRNA đi ra tế bào chất, nơi ribosome dịch mã thành protein kháng nguyên.'},
+                    {label:'Đáp ứng miễn dịch', title:'Tế bào tự tạo protein kháng nguyên', body:'Protein do tế bào tạo ra có thể được xử lý và trình diện qua MHC I; kháng nguyên được giải phóng hoặc tế bào miễn dịch thu nhận cũng có thể tham gia các con đường trình diện khác. Đáp ứng kháng thể và tế bào T phụ thuộc cách đưa DNA, thiết kế và công thức vaccine.'},
+                    {label:'Ưu điểm', title:'DNA tương đối bền hơn mRNA', body:'DNA thường ổn định hơn mRNA trong điều kiện phù hợp và có thể được sản xuất bằng quy trình plasmid. Nền tảng cho phép tế bào tạo kháng nguyên sau khi nhận bản hướng dẫn di truyền.'},
+                    {label:'Hạn chế & ví dụ', title:'Đưa DNA vào tế bào là thách thức', body:'DNA phải đến được vị trí thích hợp trong tế bào để được phiên mã; hiệu quả đưa DNA vào tế bào có thể là một thách thức kỹ thuật. Một số vaccine DNA đã được cấp phép tại một số thị trường, nhưng mức độ ứng dụng và tình trạng cấp phép khác nhau theo quốc gia và thời điểm.'}
+                ]
+            }
         };
         function renderPlatformExplorer(key) {
-            const d = platformDetails[key];
-            const labels = ['Cách hoạt động','Đặc điểm miễn dịch','Ví dụ / lưu ý'];
-            document.getElementById('platform-explorer-panel').innerHTML = d.map((value,i) => `<div class="rounded-xl border border-slate-200 bg-slate-50 p-4"><span class="text-[10px] font-black uppercase tracking-widest text-tealmed-700">${labels[i]}</span><p class="font-bold text-sm text-slate-900 mt-2 mb-2">${i===0?d[0]:labels[i]}</p><p class="text-xs text-slate-600 leading-relaxed">${i===0?d[1]:value}</p></div>`).join('');
+            const platform = platformDetails[key] || platformDetails.protein;
+            const panel = document.getElementById('platform-explorer-panel');
+            const select = document.getElementById('platform-explorer-select');
+            if (!panel) return;
+            if (select && select.value !== key && platformDetails[key]) select.value = key;
+            const cards = platform.cards.map((card, index) => `
+                <article class="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5 h-full">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="text-[10px] font-black uppercase tracking-widest text-tealmed-700">${card.label}</span>
+                        <span class="text-[10px] font-bold text-slate-400">0${index + 1}/06</span>
+                    </div>
+                    <h4 class="font-extrabold text-sm text-slate-900 mb-2">${card.title}</h4>
+                    <p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed">${card.body}</p>
+                </article>`).join('');
+            panel.innerHTML = `
+                <div class="sm:col-span-2 xl:col-span-3 rounded-xl border border-tealmed-200 bg-tealmed-50 p-4 sm:p-5">
+                    <div class="text-[10px] font-black uppercase tracking-widest text-tealmed-700 mb-2">Tổng quan nền tảng</div>
+                    <h4 class="font-black text-base text-slate-900 mb-2">${platform.name}</h4>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${platform.intro}</p>
+                </div>
+                ${cards}`;
         }
         renderPlatformExplorer('protein');
 
