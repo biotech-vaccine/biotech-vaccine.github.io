@@ -132,6 +132,96 @@
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
         }
+    
+        /* Quiz refresh: giao diện bài kiểm tra rõ ràng, nhất quán */
+        #trac-nghiem { background: #f3f7fa; }
+        #trac-nghiem .quiz-shell {
+            border: 1px solid #dbe5ec; border-radius: 1.5rem; overflow: hidden;
+            background: #fff; box-shadow: 0 22px 55px -30px rgba(15, 41, 61, .28);
+        }
+        #trac-nghiem .quiz-topline {
+            height: 5px; background: linear-gradient(90deg,#0d9488,#0284c7);
+        }
+        #trac-nghiem .quiz-content { padding: clamp(1.1rem,3vw,2.25rem); }
+        #trac-nghiem .quiz-meta {
+            display:flex; align-items:center; justify-content:space-between; gap:.75rem; flex-wrap:wrap;
+            color:#475569; font-size:.76rem; font-weight:700;
+        }
+        #trac-nghiem .quiz-pill {
+            display:inline-flex; align-items:center; gap:.45rem; border-radius:999px;
+            padding:.42rem .75rem; background:#f1f5f9; color:#475569; font-size:.7rem; font-weight:800;
+        }
+        #trac-nghiem .quiz-progress-track {
+            height:8px; background:#e8eef3; border-radius:999px; overflow:hidden; margin-top:1rem;
+        }
+        #trac-nghiem .quiz-progress-fill {
+            height:100%; border-radius:999px; background:linear-gradient(90deg,#0d9488,#0284c7);
+            transition:width .3s ease;
+        }
+        #trac-nghiem .quiz-question {
+            color:#102a43; font-size:clamp(1rem,2vw,1.2rem); line-height:1.65;
+            font-weight:800; letter-spacing:-.018em; margin:1.6rem 0 1.2rem;
+        }
+        #trac-nghiem .quiz-hint {
+            display:flex; align-items:center; gap:.5rem; color:#64748b; font-size:.75rem;
+            margin-bottom:.8rem;
+        }
+        #trac-nghiem .quiz-option {
+            display:flex; align-items:center; gap:.85rem; width:100%; text-align:left;
+            padding:1rem; border:1px solid #dbe4eb; border-radius:1rem; background:#fff;
+            color:#334155; font-size:.84rem; line-height:1.6; font-weight:600;
+            transition:border-color .16s ease,background .16s ease,transform .16s ease,box-shadow .16s ease;
+        }
+        #trac-nghiem .quiz-option:hover {
+            border-color:#5eead4; background:#f0fdfa; transform:translateY(-1px);
+            box-shadow:0 8px 18px -14px rgba(13,148,136,.6);
+        }
+        #trac-nghiem .quiz-option:focus-visible {
+            outline:3px solid rgba(20,184,166,.3); outline-offset:2px;
+        }
+        #trac-nghiem .quiz-option-letter {
+            display:flex; align-items:center; justify-content:center; flex:0 0 2rem; height:2rem;
+            border-radius:.65rem; background:#f1f5f9; color:#475569; font-size:.75rem; font-weight:900;
+        }
+        #trac-nghiem .quiz-option:hover .quiz-option-letter { background:#ccfbf1; color:#0f766e; }
+        #trac-nghiem .quiz-option-text { flex:1; min-width:0; }
+        #trac-nghiem .quiz-option-arrow { color:#cbd5e1; font-size:.8rem; }
+        #trac-nghiem .quiz-feedback {
+            border-radius:1.1rem; padding:1.15rem; border:1px solid; margin-top:1.35rem;
+        }
+        #trac-nghiem .quiz-feedback.correct { background:#ecfdf5; border-color:#a7f3d0; color:#065f46; }
+        #trac-nghiem .quiz-feedback.incorrect { background:#fff1f2; border-color:#fecdd3; color:#9f1239; }
+        #trac-nghiem .quiz-explanation {
+            color:#334155; font-size:.82rem; line-height:1.75; margin-top:.65rem;
+        }
+        #trac-nghiem .quiz-primary-btn {
+            display:inline-flex; align-items:center; justify-content:center; gap:.55rem;
+            border-radius:.9rem; padding:.9rem 1.25rem; background:#0f3b53; color:#fff;
+            font-size:.78rem; font-weight:800; transition:background .15s ease,transform .15s ease;
+        }
+        #trac-nghiem .quiz-primary-btn:hover { background:#075985; transform:translateY(-1px); }
+        #trac-nghiem .quiz-result-score {
+            font-size:clamp(2.8rem,8vw,4.2rem); line-height:1; font-weight:900; letter-spacing:-.06em;
+            color:#0d9488;
+        }
+        #trac-nghiem .quiz-result-stat {
+            border:1px solid #e2e8f0; border-radius:1rem; padding:.9rem; background:#f8fafc;
+        }
+        @media (max-width:640px) {
+            #trac-nghiem .quiz-shell { border-radius:1.1rem; }
+            #trac-nghiem .quiz-option { padding:.85rem; font-size:.8rem; }
+        }
+        .dark-reading #trac-nghiem { background:#101a25 !important; }
+        .dark-reading #trac-nghiem .quiz-shell { background:#172535 !important; border-color:#334155 !important; }
+        .dark-reading #trac-nghiem .quiz-question { color:#e2e8f0 !important; }
+        .dark-reading #trac-nghiem .quiz-meta { color:#cbd5e1 !important; }
+        .dark-reading #trac-nghiem .quiz-pill,
+        .dark-reading #trac-nghiem .quiz-result-stat { background:#243447 !important; color:#dbeafe !important; border-color:#475569 !important; }
+        .dark-reading #trac-nghiem .quiz-option { background:#1e3042 !important; color:#e2e8f0 !important; border-color:#475569 !important; }
+        .dark-reading #trac-nghiem .quiz-option-letter { background:#334155 !important; color:#e2e8f0 !important; }
+        .dark-reading #trac-nghiem .quiz-hint { color:#cbd5e1 !important; }
+        .dark-reading #trac-nghiem .quiz-explanation { color:#334155 !important; }
+
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-tealmed-500 selection:text-white relative">
@@ -1100,9 +1190,10 @@
             </div>
 
             <!-- Quiz Card Box -->
-            <div class="bg-white rounded-2xl p-6 sm:p-10 border border-slate-200 shadow-xl">
-                <div id="quiz-main-box">
-                    <!-- Dynamic Quiz Rendered Here via JavaScript -->
+            <div class="quiz-shell">
+                <div class="quiz-topline"></div>
+                <div id="quiz-main-box" class="quiz-content">
+                    <!-- Nội dung bài kiểm tra được hiển thị bằng JavaScript -->
                 </div>
             </div>
         </div>
@@ -2042,69 +2133,104 @@
         let quizReviewMode = false;
         let reviewQueue = [];
 
+        function quizProgressMarkup(index, total = quizData.length) {
+            const percent = Math.round((index / total) * 100);
+            const level = index < 7 ? 'Mức độ: Dễ – Vừa' : 'Mức độ: Khó';
+            const levelClass = index < 7 ? 'text-teal-700 bg-teal-50' : 'text-amber-700 bg-amber-50';
+            return `
+                <div class="space-y-3">
+                    <div class="quiz-meta">
+                        <span class="quiz-pill"><i class="fa-solid fa-list-check text-teal-600"></i> Câu ${index + 1} / ${total}</span>
+                        <span class="quiz-pill ${levelClass}">${level}</span>
+                    </div>
+                    <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500">
+                        <span>Tiến độ bài làm</span><span>${percent}%</span>
+                    </div>
+                    <div class="quiz-progress-track" role="progressbar" aria-valuenow="${percent}" aria-valuemin="0" aria-valuemax="100" aria-label="Tiến độ bài kiểm tra">
+                        <div class="quiz-progress-fill" style="width:${percent}%"></div>
+                    </div>
+                </div>`;
+        }
+
+        function renderQuizOptions(q) {
+            return `
+                <div class="space-y-3" aria-label="Các phương án trả lời">
+                    ${q.options.map((opt, idx) => {
+                        const match = opt.match(/^([A-D])\.\s*(.*)$/);
+                        const letter = match ? match[1] : String.fromCharCode(65 + idx);
+                        const text = match ? match[2] : opt;
+                        return `
+                            <button type="button" onclick="handleAnswerSelection(${idx})" class="quiz-option">
+                                <span class="quiz-option-letter">${letter}</span>
+                                <span class="quiz-option-text">${text}</span>
+                                <i class="fa-solid fa-chevron-right quiz-option-arrow" aria-hidden="true"></i>
+                            </button>`;
+                    }).join('')}
+                </div>`;
+        }
+
         function renderQuizCard() {
             const container = document.getElementById('quiz-main-box');
-            
+
             if (currentQuizIdx < quizData.length) {
                 const q = quizData[currentQuizIdx];
-                const isHard = currentQuizIdx >= 7;
-
                 container.innerHTML = `
-                    <div class="space-y-6">
-                        <div class="flex items-center justify-between border-b border-slate-100 pb-4">
-                            <span class="text-xs font-bold ${isHard ? 'text-amber-600' : 'text-tealmed-600'} uppercase tracking-widest flex items-center gap-1">
-                                <i class="fa-solid ${isHard ? 'fa-brain text-amber-500' : 'fa-circle-info'}"></i>
-                                Câu hỏi ${currentQuizIdx + 1} / 15 ${isHard ? '(Mức độ: Khó)' : '(Mức độ: Dễ / Vừa)'}
-                            </span>
-                            <span class="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">Điểm: ${userScore} / 15</span>
+                    <div class="space-y-5">
+                        ${quizProgressMarkup(currentQuizIdx)}
+                        <div class="pt-1">
+                            <div class="quiz-hint"><i class="fa-regular fa-hand-pointer text-teal-600"></i> Chọn một phương án mà bạn cho là đúng</div>
+                            <h3 class="quiz-question">${q.question}</h3>
+                            ${renderQuizOptions(q)}
                         </div>
-
-                        <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-snug">${q.question}</h3>
-
-                        <div class="space-y-3">
-                            ${q.options.map((opt, idx) => `
-                                <button type="button" onclick="handleAnswerSelection(${idx})" class="w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-tealmed-500 hover:bg-teal-50/50 transition font-medium text-slate-700 text-xs sm:text-sm flex items-center justify-between group">
-                                    <span>${opt}</span>
-                                    <i class="fa-regular fa-circle text-slate-300 group-hover:text-tealmed-500"></i>
-                                </button>
-                            `).join('')}
+                        <div class="flex items-center justify-between gap-3 pt-3 border-t border-slate-100">
+                            <span class="text-[11px] text-slate-400"><i class="fa-solid fa-circle-info mr-1"></i> Mỗi câu chỉ chọn một đáp án</span>
+                            <span class="text-xs font-bold text-slate-500">Điểm: ${userScore} / 15</span>
                         </div>
-                    </div>
-                `;
+                    </div>`;
             } else {
                 let rankText = "";
                 let rankColor = "";
                 if (userScore >= 13) {
                     rankText = "Xuất Sắc! Bạn đã nắm vững toàn bộ kiến thức sinh học y khoa!";
-                    rankColor = "text-emerald-600";
+                    rankColor = "text-emerald-700";
                 } else if (userScore >= 10) {
                     rankText = "Rất Tốt! Kiến thức của bạn rất vững vàng.";
-                    rankColor = "text-tealmed-600";
+                    rankColor = "text-teal-700";
                 } else if (userScore >= 7) {
                     rankText = "Khá! Bạn đã hiểu các khái niệm nền tảng cơ bản.";
-                    rankColor = "text-amber-600";
+                    rankColor = "text-amber-700";
                 } else {
                     rankText = "Cần Cố Gắng! Hãy đọc kỹ lại bài báo cáo và thử lại nhé.";
-                    rankColor = "text-rose-600";
+                    rankColor = "text-rose-700";
                 }
 
-                try { localStorage.setItem('recombiotech-last-score', JSON.stringify({score:userScore,total:quizData.length,date:new Date().toISOString()})); } catch (e) { /* Lưu điểm là tùy chọn; trang vẫn hoạt động nếu trình duyệt chặn lưu trữ. */ }
+                const incorrectCount = quizData.length - userScore;
                 container.innerHTML = `
-                    <div class="text-center py-8 space-y-4">
-                        <div class="w-16 h-16 bg-tealmed-500 text-white rounded-full flex items-center justify-center text-2xl mx-auto shadow-xl">
+                    <div class="text-center py-5 sm:py-8 space-y-5">
+                        <div class="w-16 h-16 bg-teal-50 text-teal-700 rounded-2xl flex items-center justify-center text-2xl mx-auto border border-teal-100">
                             <i class="fa-solid fa-award"></i>
                         </div>
-                        <h3 class="text-xl font-black text-slate-900">Hoàn Thành Bài Kiểm Tra 15 Câu!</h3>
-                        <div class="text-3xl font-black text-tealmed-600 my-2">${userScore} / 15</div>
-                        <p class="text-xs sm:text-sm font-bold ${rankColor}">${rankText}</p>
-                        
-                        <div class="pt-4 flex flex-col sm:flex-row justify-center gap-3">
-                            ${wrongQuestionIndexes.length ? `<button type="button" onclick="startWrongReview()" class="px-6 py-3 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl text-xs uppercase tracking-wider shadow transition"><i class="fa-solid fa-book-open mr-1"></i> Ôn ${wrongQuestionIndexes.length} câu sai</button>` : ''}
-                            <button type="button" onclick="resetQuiz()" class="px-6 py-3 bg-medical-700 hover:bg-medical-800 text-white font-bold rounded-xl text-xs uppercase tracking-wider shadow transition"><i class="fa-solid fa-rotate-right mr-1"></i> Làm lại bài kiểm tra</button>
+                        <div class="space-y-2">
+                            <p class="text-xs font-extrabold uppercase tracking-[.16em] text-slate-500">Kết quả bài kiểm tra</p>
+                            <div class="quiz-result-score">${userScore}<span class="text-2xl text-slate-400 font-bold"> / 15</span></div>
+                            <p class="text-sm font-bold ${rankColor}">${rankText}</p>
                         </div>
-                        <p class="text-[11px] text-slate-400">Điểm gần nhất được lưu trên trình duyệt này nếu bộ nhớ cục bộ được cho phép.</p>
-                    </div>
-                `;
+                        <div class="grid grid-cols-2 gap-3 max-w-md mx-auto text-left">
+                            <div class="quiz-result-stat">
+                                <div class="text-2xl font-black text-emerald-600">${userScore}</div>
+                                <div class="text-xs font-semibold text-slate-500 mt-1">Câu trả lời đúng</div>
+                            </div>
+                            <div class="quiz-result-stat">
+                                <div class="text-2xl font-black text-rose-600">${incorrectCount}</div>
+                                <div class="text-xs font-semibold text-slate-500 mt-1">Câu trả lời chưa đúng</div>
+                            </div>
+                        </div>
+                        <div class="flex flex-col sm:flex-row justify-center gap-3 pt-2">
+                            ${wrongQuestionIndexes.length ? `<button type="button" onclick="startWrongReview()" class="quiz-primary-btn !bg-amber-500 hover:!bg-amber-600"><i class="fa-solid fa-book-open"></i> Ôn ${wrongQuestionIndexes.length} câu sai</button>` : ''}
+                            <button type="button" onclick="resetQuiz()" class="quiz-primary-btn"><i class="fa-solid fa-rotate-right"></i> Làm lại bài kiểm tra</button>
+                        </div>
+                        <p class="text-[11px] text-slate-400">Kết quả chỉ hiển thị trong lượt làm hiện tại, không được lưu lại.</p>
+                    </div>`;
             }
         }
 
@@ -2129,31 +2255,32 @@
             }
 
             const container = document.getElementById('quiz-main-box');
+            const currentLabel = quizReviewMode
+                ? `Ôn câu sai · Còn ${reviewQueue.length} câu`
+                : `Câu hỏi ${currentQuizIdx + 1} / 15`;
+
             container.innerHTML = `
-                <div class="space-y-6 ${!isCorrect ? 'animate-shake' : ''}">
-                    <div class="flex items-center justify-between border-b border-slate-100 pb-4">
-                        <span class="text-xs font-bold text-tealmed-600 uppercase tracking-widest">Câu hỏi ${currentQuizIdx + 1} / 15</span>
-                        <span class="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">${quizReviewMode ? 'Chế độ ôn câu sai' : `Điểm hiện tại: ${userScore}`}</span>
+                <div class="space-y-5 ${!isCorrect ? 'animate-shake' : ''}">
+                    <div class="quiz-meta">
+                        <span class="quiz-pill"><i class="fa-solid fa-clipboard-check text-teal-600"></i> ${currentLabel}</span>
+                        <span class="quiz-pill">${quizReviewMode ? 'Chế độ ôn tập' : `Điểm hiện tại: ${userScore} / 15`}</span>
                     </div>
-
-                    <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-snug">${q.question}</h3>
-
-                    <div class="p-5 rounded-2xl ${isCorrect ? 'bg-emerald-50 border-2 border-emerald-300 text-emerald-950 shadow-sm' : 'bg-rose-50 border-2 border-rose-300 text-rose-950'}">
-                        <div class="flex items-center font-black text-sm mb-2">
-                            <i class="fa-solid ${isCorrect ? 'fa-circle-check text-emerald-600 text-lg' : 'fa-circle-xmark text-rose-600 text-lg'} mr-2"></i>
-                            ${isCorrect ? 'CHÍNH XÁC! TUYỆT VỜI!' : 'CHƯA CHÍNH XÁC!'}
+                    <h3 class="quiz-question !mt-3 !mb-2">${q.question}</h3>
+                    <div class="quiz-feedback ${isCorrect ? 'correct' : 'incorrect'}">
+                        <div class="flex items-center gap-2 font-extrabold text-sm">
+                            <i class="fa-solid ${isCorrect ? 'fa-circle-check' : 'fa-circle-xmark'} text-lg"></i>
+                            ${isCorrect ? 'Chính xác!' : 'Chưa chính xác'}
                         </div>
-                        <div class="text-xs leading-relaxed space-y-1">
-                            <p><strong>Đáp án đúng:</strong> ${q.options[q.correct]}</p>
-                            <p class="pt-2 text-slate-700"><strong>Giải thích y khoa chi tiết:</strong> ${q.explanation}</p>
-                        </div>
+                        <p class="text-xs leading-relaxed mt-2"><strong>Đáp án đúng:</strong> ${q.options[q.correct]}</p>
+                        <div class="quiz-explanation"><strong>Giải thích:</strong> ${q.explanation}</div>
                     </div>
-
-                    <button type="button" onclick="proceedNextQuestion()" class="w-full py-3.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl transition text-xs uppercase tracking-wider shadow-md">
-                        ${currentQuizIdx + 1 < quizData.length ? 'Câu hỏi tiếp theo' : 'Xem kết quả bài kiểm tra'}
+                    <button type="button" onclick="proceedNextQuestion()" class="quiz-primary-btn w-full">
+                        ${quizReviewMode
+                            ? (reviewQueue.length > 1 ? 'Tiếp tục ôn câu sai' : 'Hoàn thành ôn tập')
+                            : (currentQuizIdx + 1 < quizData.length ? 'Câu tiếp theo' : 'Xem kết quả')}
+                        <i class="fa-solid fa-arrow-right"></i>
                     </button>
-                </div>
-            `;
+                </div>`;
         }
 
         function proceedNextQuestion() {
@@ -2174,7 +2301,16 @@
         function renderReviewQuestion() {
             const q = quizData[currentQuizIdx];
             const container = document.getElementById('quiz-main-box');
-            container.innerHTML = `<div class="space-y-6"><div class="flex items-center justify-between border-b border-slate-100 pb-4"><span class="text-xs font-bold text-amber-600 uppercase">Ôn câu sai · Còn ${reviewQueue.length} câu</span><span class="text-xs text-slate-500">Câu gốc ${currentQuizIdx+1}/15</span></div><h3 class="text-sm sm:text-base font-bold text-slate-900">${q.question}</h3><div class="space-y-3">${q.options.map((opt,idx)=>`<button type="button" onclick="handleAnswerSelection(${idx})" class="w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-tealmed-500 hover:bg-teal-50 transition text-xs sm:text-sm">${opt}</button>`).join('')}</div></div>`;
+            container.innerHTML = `
+                <div class="space-y-5">
+                    <div class="quiz-meta">
+                        <span class="quiz-pill text-amber-700 bg-amber-50"><i class="fa-solid fa-book-open"></i> Ôn câu sai</span>
+                        <span class="quiz-pill">Còn ${reviewQueue.length} câu · Câu gốc ${currentQuizIdx + 1}/15</span>
+                    </div>
+                    <h3 class="quiz-question !mt-3">${q.question}</h3>
+                    <div class="quiz-hint"><i class="fa-regular fa-hand-pointer text-teal-600"></i> Thử trả lời lại câu hỏi này</div>
+                    ${renderQuizOptions(q)}
+                </div>`;
         }
         function startWrongReview() {
             reviewQueue = [...wrongQuestionIndexes];
